@@ -122,6 +122,27 @@
 <section class="wrap" id="projects">
   <h2 class="section-title">Selected Projects</h2>
 
+  <a class="featured" href="projects/els-pricing-validation.html">
+    <div>
+      <div class="kicker">FEATURED · 파생상품 평가 · 금융공학</div>
+      <h3>스텝다운 ELS 가격 계산·검증</h3>
+      <p class="desc">공식이 없는 ELS의 가격을 몬테카를로와 유한차분법, 원리가 다른 두 방법으로 직접 계산했습니다. 업계 라이브러리 QuantLib과 35건을 대조하고, 답을 아는 사례 7개와 수렴 확인으로 계산이 맞다는 것을 증명했습니다. 매일 관측 낙인 보정(BGK), 상환일 직전 가짜 흔들림 제거(Rannacher) 같은 수치 문제를 적용 전후로 비교했습니다.</p>
+      <span class="cta">계산과 검증 자세히 보기</span>
+    </div>
+    <div class="stats">
+      <div class="stat-box">
+        <div class="model">두 계산 방법의 차이</div>
+        <div class="val">0.35원</div>
+        <div class="metric-label">가격 10,002.92원 · 오차 범위 ±0.90원 안</div>
+      </div>
+      <div class="stat-box">
+        <div class="model">낙인 관측 방식 보정 (BGK)</div>
+        <div class="val">8.02 → 0.10원</div>
+        <div class="metric-label">QuantLib 대조 35건 · 답을 아는 사례 7/7</div>
+      </div>
+    </div>
+  </a>
+
   <a class="featured" href="projects/rule-agent.html">
     <div>
       <div class="kicker">FEATURED · LLM Agent · 업무 자동화(AX)</div>

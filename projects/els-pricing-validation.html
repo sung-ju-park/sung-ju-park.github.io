@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>스텝다운 ELS 가격 계산·검증 — 박성주</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="../assets/favicon-512.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .simple-table { width: 100%; border-collapse: collapse; margin: 18px 0 6px; font-size: 14px; }
+  .simple-table th { text-align: left; font-size: 12.5px; color: var(--text-faint); font-weight: 600; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+  .simple-table td { padding: 11px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .simple-table tr:last-child td { border-bottom: none; }
+  .simple-table td.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .simple-table td b { color: var(--accent-dark); }
+  .note { font-size: 13.5px; color: var(--text-soft); background: var(--surface); border-radius: var(--radius-sm); padding: 12px 16px; margin-top: 14px; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <span class="name">박성주</span>
+    <a class="back" href="../index.html#projects">← 프로젝트 목록</a>
+  </div>
+</nav>
+
+<header class="wrap detail-hero">
+  <h1>스텝다운 ELS 가격 계산·검증</h1>
+  <p class="tagline">ELS가 지금 얼마짜리인지 원리가 다른 두 방법으로 직접 계산하고, 그 계산이 맞다는 것을 업계 라이브러리 대조, 답을 아는 사례, 수렴 확인으로 증명한 파생상품 평가 프로젝트</p>
+  <div class="tags">
+    <span class="tag">파생상품 평가</span>
+    <span class="tag">몬테카를로</span>
+    <span class="tag">유한차분법</span>
+    <span class="tag">QuantLib</span>
+    <span class="tag">모형 검증</span>
+  </div>
+</header>
+
+<section class="wrap">
+  <div class="dsec">
+    <div class="num">01 Overview</div>
+    <table class="overview-table">
+      <tr><td>기간</td><td>2026.12</td></tr>
+      <tr><td>인원</td><td>개인</td></tr>
+      <tr><td>평가 대상</td><td>KOSPI200 1개를 기초로 한 3년 만기 스텝다운 ELS (예시 계약). 상환조건 90-90-85-85-80-75%, 연 6%, 낙인 50%(매일 종가 확인)</td></tr>
+      <tr><td>시장 데이터</td><td>금리커브·변동성 22%·배당 1.8% — 계산과 검증을 위해 정한 <b>가정값</b>이며 실제 시장 데이터가 아닙니다</td></tr>
+      <tr><td>주요 기술</td><td>Python, NumPy, SciPy, QuantLib, matplotlib, pytest</td></tr>
+      <tr><td>GitHub</td><td><a href="https://github.com/sung-ju-park/els-pricing-validation" target="_blank" rel="noopener" style="color:var(--accent);">sung-ju-park/els-pricing-validation</a></td></tr>
+    </table>
+  </div>
+
+  <div class="dsec">
+    <div class="num">02 Problem</div>
+    <h2>공식도 정답지도 없는 상품의 가격을 믿게 하려면</h2>
+    <p>ELS는 6개월마다 지수가 상환조건(처음 대비 90% 등) 이상이면 원금과 이자를 주고 끝나고, 기다릴수록 이자는 쌓이고 조건은 쉬워집니다. 다만 3년 동안 한 번이라도 지수가 반토막(낙인 50%) 아래로 떨어지고 만기에도 회복하지 못하면 손실이 납니다.</p>
+    <p style="margin-top:12px;">일반 옵션은 블랙숄즈 공식에 숫자를 넣으면 가격이 나오지만, ELS는 <b>'언제 끝나느냐'가 지수가 지나온 길에 따라 달라서</b> 공식이 없습니다. 컴퓨터로 계산해야 하고, 정답지가 없으니 <b>계산이 맞다는 것을 스스로 증명</b>해야 합니다. 이 프로젝트의 목표는 가격을 내는 것보다 그 증명 과정을 만드는 것이었습니다.</p>
+  </div>
+
+  <div class="dsec">
+    <div class="num">03 What was done</div>
+    <div class="contribution">
+      <h4>두 가지 계산 방법</h4>
+      <ul>
+        <li><b>몬테카를로:</b> 지수가 3년 동안 하루하루 움직이는 길을 400만 개 만들어, 각 길에서 받는 돈을 오늘 가치로 바꿔 평균. 금리가 정해진 커브를 따르므로 하루 수익률을 정확한 분포에서 뽑아 시간 간격 오차가 없음</li>
+        <li><b>유한차분법:</b> 만기에 받는 돈에서 출발해 가격 방정식을 하루씩 거꾸로 풀어 오늘까지 계산. 낙인은 '아직 낙인 전'과 '이미 낙인' 두 장의 표로 처리</li>
+      </ul>
+      <h4 style="margin-top:16px;">검증 3단계</h4>
+      <ul>
+        <li><b>1단계 부품 검증:</b> 유럽형 옵션·낙인 옵션·할인계수를 업계 오픈소스 라이브러리 QuantLib과 35건 대조. 계산은 직접 구현하고 QuantLib은 채점용으로만 사용</li>
+        <li><b>2단계 답을 아는 ELS:</b> 조건을 바꿔 정답을 공식으로 알 수 있게 만든 사례 7개 (예: 조기상환·이자를 없애면 ELS = 채권 − 낙인 옵션)</li>
+        <li><b>3단계 수렴:</b> 표의 칸, 시간 간격, 시뮬레이션 수를 늘릴 때 같은 값으로 모이는지 확인</li>
+      </ul>
+      <h4 style="margin-top:16px;">실무형 장치</h4>
+      <ul>
+        <li>계산 전 입력 점검(ERROR·WARNING·REVIEW). 변동성을 0.22 대신 22로 넣은 실수, 중복 만기, 한 지점만 튀는 금리 등을 잡음</li>
+        <li>계산마다 입력 원본·해시·설정·난수 시드·코드 버전을 기록하고, 기록으로 다시 계산하면 같은 숫자가 나오는지 확인</li>
+        <li>지수·변동성·금리·배당 변화에 따른 가격 변화(스트레스 시나리오)와 민감도(델타·감마·베가). 자동 테스트 16개</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="dsec">
+    <div class="num">04 Technical Challenge</div>
+    <h2>값이 다를 때, 누가 틀렸는지부터 찾기</h2>
+    <p>연속 관측 낙인 옵션을 유한차분법으로 계산했더니 공식 답(3.4033)과 맞지 않았고, 계산을 8배 촘촘히 해도 3.36에 머물렀습니다. 매 단계가 끝난 뒤 낙인선 아래 값을 바꿔 끼우는 방식이 경계 조건을 한 걸음씩 늦게 반영했기 때문이었습니다. 낙인선을 계산 경계로 직접 넣도록 바꾸자 <b>3.4005</b>로 바로 맞았고, 남은 0.003은 공식은 단일 금리를, 제 계산은 금리커브를 써서 생긴 차이임을 확인했습니다(금리를 하나로 맞추면 3.40343 vs 3.40335).</p>
+    <div class="flow">
+      <div class="node warn">QuantLib과 0.004 차이</div><span class="arrow">→</span>
+      <div class="node">QuantLib 칸 수 2배마다 차이 절반</div><span class="arrow">→</span>
+      <div class="node">QuantLib 쪽 격자 오차로 판단</div><span class="arrow">→</span>
+      <div class="node">외삽하면 차이 0.00002</div>
+    </div>
+    <p style="margin-top:12px;">반대로 QuantLib과 값이 다를 때는 제 코드를 바로 고치지 않았습니다. QuantLib의 격자를 2배로 늘릴 때마다 차이가 절반씩 줄어드는 것을 보고 QuantLib 기본 설정의 격자 오차로 판단했고, 격자를 늘린 결과로 외삽하니 차이가 0.00002로 줄었습니다.</p>
+  </div>
+
+  <div class="dsec">
+    <div class="num">05 Solution</div>
+    <h2>계산을 더 정확하게 만든 방법 (적용 전 → 후)</h2>
+    <table class="simple-table">
+      <tr><th>문제</th><th>쉬운 설명</th><th>적용 전</th><th>적용 후</th></tr>
+      <tr><td>BGK 보정</td><td>낙인을 하루 한 번만 확인하면 낮에 잠깐 내려간 건 못 봅니다(하루 한 장 찍는 CCTV). '계속 지켜본다'로 단순화한 계산에 그 차이를 보정</td><td class="n">8.02원 오차</td><td class="n"><b>0.10원</b></td></tr>
+      <tr><td>Rannacher 보정</td><td>상환일 직전 90을 넘느냐로 결과가 확 갈리는 곳에서, 빠른 계산법이 만드는 가짜 흔들림을 제거</td><td class="n">±5,000</td><td class="n"><b>±50</b></td></tr>
+      <tr><td>칸 비율 반영</td><td>상환 기준선이 표의 칸 한가운데를 지나가면, 그 칸에서 기준선을 넘는 비율만큼만 반영</td><td class="n">계속 움직임</td><td class="n"><b>빠르게 수렴</b></td></tr>
+      <tr><td>같은 난수 사용</td><td>민감도를 잴 때 올린 경우와 내린 경우에 같은 무작위 숫자를 써서 공정하게 비교 (감마, 정답 −1.46)</td><td class="n">+3.31 ± 7.44</td><td class="n"><b>−1.43 ± 0.11</b></td></tr>
+      <tr><td>통제변량</td><td>정답을 공식으로 아는 값(상환일 조건 통과 여부 등)의 오차만큼 ELS 값을 바로잡음</td><td class="n">±1.89원</td><td class="n"><b>±1.46원</b></td></tr>
+    </table>
+    <div class="note">효과가 없었던 방법도 그대로 남겼습니다. 무작위 숫자를 +/− 짝으로 쓰는 대조변량은 결과가 계단식으로 뛰는 ELS에서 오차를 거의 줄이지 못했고, 대신 난수를 절반만 만들어 속도가 빨라졌습니다.</div>
+    <div class="detail-img"><img src="../assets/els-rannacher-gamma.png" alt="Rannacher 보정 전후 감마"></div>
+  </div>
+
+  <div class="dsec">
+    <div class="num">06 Result</div>
+    <p>가격은 <b>10,002.92원</b>(1만 원 기준, 유한차분법)이고, 몬테카를로 400만 경로는 10,002.58원 ± 0.90(95%)으로 <b>차이 0.35원</b>, 오차 범위 안에서 같은 답이었습니다. QuantLib 대조 35건 중 32건이 바로 일치했고 나머지 3건은 원인을 찾아 기록했습니다. 답을 아는 사례 7개는 모두 맞았습니다.</p>
+    <div class="detail-img"><img src="../assets/els-redemption.png" alt="상환 시점별 확률"></div>
+    <p style="margin-top:16px;">표의 칸을 촘촘히 할수록, 하루를 잘게 나눌수록, 시뮬레이션을 늘릴수록 모두 10,002.9원 근처로 모였습니다.</p>
+    <div class="detail-img"><img src="../assets/els-convergence.png" alt="수렴 확인"></div>
+    <p style="margin-top:16px;">시장이 바뀔 때 가격은 지수 30% 하락 시 −1,680원, 변동성 5%p 상승 시 −251원, 금리 1%p 상승 시 −53원 변했습니다. 시장이 출렁일수록 낙인 위험이 커져 가격이 내려가는, 사실상 변동성을 판 포지션이라는 점을 숫자로 확인했습니다.</p>
+    <div class="detail-img"><img src="../assets/els-scenario-heatmap.png" alt="지수·변동성 시나리오별 가격"></div>
+    <div class="detail-img"><img src="../assets/els-price-delta-gamma.png" alt="가격·델타·감마"></div>
+    <p style="margin-top:16px;">한계: 시장 데이터는 가정값이고, 변동성을 하나로 고정했으며(실제로는 하락 쪽 변동성이 더 높아 가격이 더 낮아짐), 기초자산은 1개, 발행사 비용·신용위험은 넣지 않았습니다. 다음 단계는 실제 내재변동성 곡면과 2개 기초자산 확장입니다.</p>
+  </div>
+
+  <div class="dsec">
+    <div class="num">07 Architecture</div>
+    <div class="arch-flow">
+      <div class="node">계약 조건 · 시장 데이터 (금리커브 · 변동성 · 배당)</div>
+      <div class="down">↓</div>
+      <div class="node">입력 점검 (ERROR 중단 · WARNING · REVIEW)</div>
+      <div class="down">↓</div>
+      <div class="branch">
+        <div class="node good">몬테카를로 (일별 정확 샘플링 · 분산감소)</div>
+        <div class="node good">유한차분법 (두 장 격자 · 크랭크-니콜슨 · Rannacher · 칸 비율)</div>
+      </div>
+      <div class="down">↓</div>
+      <div class="node">교차검증 · QuantLib 대조 · 답을 아는 사례 · 수렴</div>
+      <div class="down">↓</div>
+      <div class="branch" style="margin-top:8px;">
+        <div class="node">민감도 · 스트레스 시나리오</div>
+        <div class="node">계산 기록 · 재현</div>
+        <div class="node">검증 보고서 자동 생성</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dsec">
+    <div class="num">08 GitHub</div>
+    <a class="gh-button" href="https://github.com/sung-ju-park/els-pricing-validation" target="_blank" rel="noopener">View on GitHub</a>
+  </div>
+</section>
+
+<footer>© 박성주</footer>
+
+</body>
+</html>
