@@ -120,295 +120,230 @@
 </section>
 
 <section class="wrap" id="projects">
-  <h2 class="section-title">Selected Projects</h2>
+  <h2 class="section-title">Projects</h2>
 
-  <a class="featured" href="projects/fund-nav-validation.html">
-    <div>
-      <div class="kicker">FEATURED · 펀드 회계 · 기준가 검증</div>
-      <h3>펀드 기준가 계산·검증</h3>
-      <p class="desc">실제 은행주 주가로 펀드의 1좌당 값(기준가)을 매일 직접 계산했습니다. 매매·결제·가입·환매·배당·보수를 복식부기 장부에 기록하고, 신탁업자 대사 업무를 참고해 장부와 따로 만든 재계산 엔진으로 비교했습니다. 미리 정한 실수 9종류를 일부러 넣어 점검이 잡는지 재고, 실제 ETF(KODEX 은행)의 공개 기준가를 운용사 구성종목으로 다시 계산했습니다.</p>
-      <span class="cta">계산과 검증 자세히 보기</span>
-    </div>
-    <div class="stats">
-      <div class="stat-box">
-        <div class="model">KODEX 은행 공개 기준가 재현</div>
-        <div class="val">17 / 18일</div>
-        <div class="metric-label">1전 단위까지 일치 · 차이 원인 반영 후 0.52% → 0.10%</div>
-      </div>
-      <div class="stat-box">
-        <div class="model">미리 정한 실수 탐지</div>
-        <div class="val">270 / 270</div>
-        <div class="metric-label">9종 × 30번 · 알리기 전에 탐지 · 기준 시나리오 경고 0건</div>
-      </div>
-    </div>
-  </a>
+  <div class="proj-layout">
+    <aside class="theme-aside">
+      <nav class="theme-nav" aria-label="프로젝트 테마">
+        <p class="theme-nav-label">테마별로 보기</p>
+        <a href="#theme-finance" data-theme="finance">금융 데이터 검증<span>3</span></a>
+        <a href="#theme-analysis" data-theme="analysis">고객·업무 데이터 분석<span>4</span></a>
+        <a href="#theme-ai" data-theme="ai">LLM 에이전트·업무 자동화<span>5</span></a>
+        <a href="#theme-ops" data-theme="ops">제조·운영 모니터링<span>3</span></a>
+        <a href="#theme-early" data-theme="early">KDT 과정·초기 프로젝트<span>5</span></a>
+      </nav>
+    </aside>
 
-  <a class="featured" href="projects/els-pricing-validation.html">
-    <div>
-      <div class="kicker">FEATURED · 파생상품 평가 · 금융공학</div>
-      <h3>스텝다운 ELS 가격 계산·검증</h3>
-      <p class="desc">공식이 없는 ELS의 가격을 몬테카를로와 유한차분법, 원리가 다른 두 방법으로 직접 계산했습니다. 업계 라이브러리 QuantLib과 35건을 대조하고, 답을 아는 사례 4가지(6건)와 수렴 확인으로 계산이 맞다는 것을 증명했습니다. 매일 관측 낙인 보정(BGK), 상환일 직전 가짜 흔들림 제거(Rannacher) 같은 수치 문제를 적용 전후로 비교했습니다.</p>
-      <span class="cta">계산과 검증 자세히 보기</span>
-    </div>
-    <div class="stats">
-      <div class="stat-box">
-        <div class="model">두 계산 방법의 차이</div>
-        <div class="val">0.38원</div>
-        <div class="metric-label">가격 10,002.92원 · 오차 범위 ±0.90원 안</div>
+    <div class="proj-main">
+      <div class="orbit" aria-roledescription="carousel" aria-label="대표 프로젝트">
+        <div class="orbit-stage" tabindex="0">
+          <div class="orbit-ring"></div>
+        </div>
+        <div class="orbit-controls">
+          <button type="button" class="orbit-btn prev" aria-label="이전 프로젝트">&#8592;</button>
+          <span class="orbit-count" aria-live="polite"></span>
+          <button type="button" class="orbit-btn next" aria-label="다음 프로젝트">&#8594;</button>
+        </div>
+        <p class="orbit-hint">옆으로 끌거나 화살표를 눌러 넘겨 보세요.</p>
       </div>
-      <div class="stat-box">
-        <div class="model">낙인 관측 방식 보정 (BGK)</div>
-        <div class="val">8.02 → 0.10원</div>
-        <div class="metric-label">QuantLib 대조 35건 · 답을 아는 사례 6/6건</div>
-      </div>
-    </div>
-  </a>
 
-  <a class="featured" href="projects/rule-agent.html">
-    <div>
-      <div class="kicker">FEATURED · LLM Agent · 업무 자동화(AX)</div>
-      <h3>규정 에이전트 · 개정되면 예전 답을 다시 찾아 주는 규정 AI</h3>
-      <p class="desc">규정을 물으면 그날 시행 중이던 시행본에서 조문을 찾아 근거를 붙여 답하고, 답에 쓴 숫자와 계산을 코드로 다시 확인합니다. 모든 답을 "어느 시행본으로 답했는지"와 함께 장부에 남겨, 규정이 개정되면 예전 답 중 틀리게 된 것만 골라 알림으로 알려 줍니다. 법제처 API로 받은 공무원 규정 46개 시행본으로 만들었습니다.</p>
-      <span class="cta">설계와 평가 자세히 보기</span>
-    </div>
-    <div class="stats">
-      <div class="stat-box">
-        <div class="model">개정된 값을 옛날 값으로 답함</div>
-        <div class="val">6/9 → 0/9</div>
-        <div class="metric-label">같은 모델에 그냥 물음 → 에이전트</div>
-      </div>
-      <div class="stat-box">
-        <div class="model">개정으로 틀리게 된 답 탐지</div>
-        <div class="val">15 / 15</div>
-        <div class="metric-label">과거 답변 백테스트 · 검토 건수 31 → 18</div>
-      </div>
-    </div>
-  </a>
+      <div class="themes">
 
-  <a class="featured" href="projects/smartdoc-ai.html">
-    <div>
-      <div class="kicker">FEATURED · LLM Agent</div>
-      <h3>SmartDoc AI · 문서 질의응답 Agent</h3>
-      <p class="desc">로컬 LLM으로 문서를 검색해 답하고, 검색 결과가 부족하면 질문을 다시 써서 재검색하는 Agent입니다. 문서 속에 섞인 AI 대상 지시문을 걸러내고, 답변에 문서에 없는 숫자나 이름이 있으면 답을 보류하는 안전장치를 넣은 뒤 실험으로 효과와 한계를 확인했습니다. 같은 로직을 MCP 서버(도구 3개)로 감싸 Claude Desktop에서도 바로 쓸 수 있게 했습니다.</p>
-      <span class="cta">설계와 실험 자세히 보기</span>
-    </div>
-    <div class="stats">
-      <div class="stat-box">
-        <div class="model">프롬프트 인젝션 공격 성공</div>
-        <div class="val">1/8 → 0/8</div>
-        <div class="metric-label">안전장치 끔 → 켬 (질문 8개)</div>
-      </div>
-      <div class="stat-box">
-        <div class="model">정답을 잘못 막은 경우</div>
-        <div class="val">0 / 52</div>
-        <div class="metric-label">기존 평가 답변 52개 기준</div>
-      </div>
-    </div>
-  </a>
+        <div class="theme" id="theme-finance" data-theme="finance">
+          <div class="theme-head">
+            <h3>금융 데이터 검증</h3>
+            <p>금융 숫자를 직접 계산하고, 공개 자료나 업계 도구와 맞춰 봤습니다.</p>
+          </div>
+          <div class="theme-grid">
+            <a class="tcard" href="projects/fund-nav-validation.html" data-key="fund-nav-validation">
+              <h4>펀드 기준가 계산·검증</h4>
+              <p class="t-desc">실제 은행주 주가로 펀드 기준가를 매일 계산하고, 장부와 따로 만든 재계산 엔진으로 대조했습니다. 실제 ETF(KODEX 은행)의 공개 기준가도 구성종목으로 다시 계산했습니다.</p>
+              <div class="t-stats">
+                <div><b>17 / 18일</b><span>KODEX 은행 공개 기준가와 1전 단위 일치</span></div>
+                <div><b>270 / 270</b><span>미리 정한 실수 9종 × 30번 탐지</span></div>
+              </div>
+              <span class="cta">자세히 보기</span>
+            </a>
+            <a class="tcard" href="projects/els-pricing-validation.html" data-key="els-pricing-validation">
+              <h4>스텝다운 ELS 가격 계산·검증</h4>
+              <p class="t-desc">공식이 없는 ELS 가격을 몬테카를로와 유한차분법, 원리가 다른 두 방법으로 계산하고 업계 라이브러리 QuantLib과 35건 대조했습니다.</p>
+              <div class="t-stats">
+                <div><b>0.38원</b><span>두 계산 방법의 차이 (오차 범위 ±0.90원 안)</span></div>
+                <div><b>8.02 → 0.10원</b><span>낙인 관측 방식 보정(BGK) 전후</span></div>
+              </div>
+              <span class="cta">자세히 보기</span>
+            </a>
+            <a class="tcard" href="projects/corporate-default-prediction.html" data-key="corporate-default-prediction">
+              <h4>기업 부도 예측과 신용리스크 측정</h4>
+              <p class="t-desc">재무비율로 기업 부도확률(PD)을 예측하고, 등급별 통계 검정으로 과소추정을 찾아 보정한 뒤 예상손실과 신용 VaR까지 계산했습니다.</p>
+              <div class="t-stats">
+                <div><b>9 / 9 등급 적합</b><span>평가 데이터 모형 검증</span></div>
+                <div><b>88.2억</b><span>99.9% 신용 VaR (노출 1,364억)</span></div>
+              </div>
+              <span class="cta">자세히 보기</span>
+            </a>
+          </div>
+        </div>
 
-  <a class="featured" href="projects/process-anomaly-rca.html">
-    <div>
-      <div class="kicker">FEATURED · Manufacturing AI</div>
-      <h3>공정 이상 탐지 · 근본 원인 분석(RCA)</h3>
-      <p class="desc">공장 센서에 경보가 울리면 진짜 이상인지, 어느 센서부터 볼지, 비슷한 과거 고장은 무엇인지 찾아 점검 보고서로 정리합니다. 정답을 결과보다 먼저 고정해 채점했고, '가장 크게 변한 센서'보다 '가장 먼저 벗어난 센서'가 원인을 더 잘 짚는다는 것을 확인했습니다. 로컬 LLM이 쓴 보고서 문장은 코드로 다시 검사합니다. NASA 엔진 데이터로 잔존수명 예측도 추가했습니다(RMSE 13.4).</p>
-      <span class="cta">분석 과정 자세히 보기</span>
-    </div>
-    <div class="stats">
-      <div class="stat-box">
-        <div class="model">정답 원인 1순위 적중</div>
-        <div class="val">8 / 11</div>
-        <div class="metric-label">SHAP 방식은 5 / 11</div>
-      </div>
-      <div class="stat-box">
-        <div class="model">유사 과거 사례 1순위 적중</div>
-        <div class="val">44% → 78%</div>
-        <div class="metric-label">흔들림 크기 특징 추가 후</div>
-      </div>
-    </div>
-  </a>
+        <div class="theme" id="theme-analysis" data-theme="analysis">
+          <div class="theme-head">
+            <h3>고객·업무 데이터 분석</h3>
+            <p>고객과 업무 데이터에서 원인을 찾고, 결정에 쓸 수 있는 숫자로 바꿨습니다.</p>
+          </div>
+          <div class="theme-grid">
+            <a class="tcard" href="projects/telco-churn-retention.html" data-key="telco-churn-retention">
+              <h4>통신사 고객 해지 예측과 방어 대상 선정</h4>
+              <p class="t-desc">고객 7,043명의 해지 확률을 예측하고, '해지 확률 × 지킬 수 있는 매출 − 혜택 비용'으로 누구에게 연락할지 정했습니다. SQL로 상담원용 연락 리스트도 뽑았습니다.</p>
+              <div class="t-stats">
+                <div><b>+$2,998</b><span>확률 상위 42% 방식 대비 (평가 고객 1,409명)</span></div>
+                <div><b>26% → 41%</b><span>해지 가중치를 주면 부풀려지는 평균 예측 확률</span></div>
+              </div>
+              <span class="cta">자세히 보기</span>
+            </a>
+            <a class="tcard" href="projects/process-mining.html" data-key="process-mining">
+              <h4>지급 요청 결재 프로세스 진단</h4>
+              <p class="t-desc">실제 업무 로그 6,886건으로 결재 흐름을 복원해, 지연의 절반이 결재가 끝난 뒤 지급 배치에서 생긴다는 것을 찾고 개선 효과를 시뮬레이션했습니다.</p>
+              <div class="t-stats">
+                <div><b>9.2일 → 4.3일</b><span>지급까지 기간 중앙값 (개선 시나리오 적용 시)</span></div>
+                <div><b>88.9%</b><span>지급 시각 재현율 (24시간 마감 가정)</span></div>
+              </div>
+              <span class="cta">자세히 보기</span>
+            </a>
+            <a class="tcard" href="projects/used-vehicle-price.html" data-key="used-vehicle-price">
+              <h4>중고차 시세 예측 모델</h4>
+              <p class="t-desc">중고차 매물 426,880건으로 시세 예측 모델을 만들고, 반복 게시된 중복 매물이 점수를 부풀리는 문제를 찾아 평가 방식을 바로잡았습니다.</p>
+              <div class="t-stats">
+                <div><b>18.7% → 12.4%</b><span>오차율 중앙값 (시세표 방식 대비)</span></div>
+                <div><b>80.3%</b><span>80% 시세 구간 포함률 (보정 전 75.1%)</span></div>
+              </div>
+              <span class="cta">자세히 보기</span>
+            </a>
+            <a class="tcard" href="projects/seoul-population.html" data-key="seoul-population">
+              <h4>서울 인구 대시보드</h4>
+              <p class="t-desc">구별 인구 데이터를 수집·정제해 Power BI로 시각화했습니다. 25개 구 중 13개 구만 있는 데이터에서 비율 계산이 틀어지지 않게 설계했습니다.</p>
+              <span class="cta">자세히 보기</span>
+            </a>
+          </div>
+        </div>
 
-  <a class="featured" href="projects/fixdesk.html">
-    <div>
-      <div class="kicker">FEATURED · 업무 자동화(AX)</div>
-      <h3>FixDesk · 보수 요청 업무 자동화</h3>
-      <p class="desc">아파트 보수 요청 문자를 붙여 넣으면 Gemini가 하자 종류와 긴급도를 정하고, 견적 초안, 협력팀 배정, Google Sheets 기록(Make), 주간 보고까지 이어서 처리합니다. 판단은 AI에게 맡기되 금액과 배정은 코드가 계산하고, AI 답에 요청 글에 없는 숫자가 있으면 다시 쓰게 하는 검사를 넣었습니다. 설치 없이 열리는 데모 사이트가 있습니다.</p>
-      <span class="cta">설계와 평가 자세히 보기</span>
-    </div>
-    <div class="stats">
-      <div class="stat-box">
-        <div class="model">하자 종류 분류 정확도</div>
-        <div class="val">30 / 30</div>
-        <div class="metric-label">실제 Gemini, 예시 요청 30건</div>
-      </div>
-      <div class="stat-box">
-        <div class="model">긴급도 정확도</div>
-        <div class="val">28 / 30</div>
-        <div class="metric-label">틀린 2건 모두 한 단계 높게 판단</div>
-      </div>
-    </div>
-  </a>
+        <div class="theme" id="theme-ai" data-theme="ai">
+          <div class="theme-head">
+            <h3>LLM 에이전트·업무 자동화</h3>
+            <p>LLM으로 업무를 처리하되, AI가 쓴 답을 코드로 다시 확인하는 장치를 넣었습니다.</p>
+          </div>
+          <div class="theme-grid">
+            <a class="tcard" href="projects/rule-agent.html" data-key="rule-agent">
+              <h4>규정 에이전트</h4>
+              <p class="t-desc">규정을 물으면 그날 시행 중이던 규정에서 근거를 찾아 답하고, 규정이 개정되면 예전 답 중 틀리게 된 것만 골라 알려 줍니다.</p>
+              <div class="t-stats">
+                <div><b>6/9 → 0/9</b><span>개정된 값을 옛날 값으로 답한 경우</span></div>
+                <div><b>15 / 15</b><span>개정으로 틀리게 된 과거 답 탐지</span></div>
+              </div>
+              <span class="cta">자세히 보기</span>
+            </a>
+            <a class="tcard" href="projects/smartdoc-ai.html" data-key="smartdoc-ai">
+              <h4>SmartDoc AI · 문서 질의응답 Agent</h4>
+              <p class="t-desc">로컬 LLM으로 문서를 검색해 답하고, 검색 결과가 부족하면 질문을 고쳐 다시 찾는 Agent입니다. 같은 로직을 MCP 서버로도 만들었습니다.</p>
+              <div class="t-stats">
+                <div><b>1/8 → 0/8</b><span>프롬프트 인젝션 공격 성공 (안전장치 끔 → 켬)</span></div>
+                <div><b>0 / 52</b><span>정답을 잘못 막은 경우</span></div>
+              </div>
+              <span class="cta">자세히 보기</span>
+            </a>
+            <a class="tcard" href="projects/fixdesk.html" data-key="fixdesk">
+              <h4>FixDesk · 보수 요청 업무 자동화</h4>
+              <p class="t-desc">보수 요청 문자를 넣으면 AI가 하자 종류와 긴급도를 정하고, 견적 초안·배정·시트 기록·주간 보고까지 이어서 처리합니다.</p>
+              <div class="t-stats">
+                <div><b>30 / 30</b><span>하자 종류 분류 (예시 요청 30건)</span></div>
+                <div><b>28 / 30</b><span>긴급도 정확도</span></div>
+              </div>
+              <span class="cta">자세히 보기</span>
+            </a>
+            <a class="tcard" href="projects/job-fit-scanner.html" data-key="job-fit-scanner">
+              <h4>Job Fit Scanner</h4>
+              <p class="t-desc">채용공고 403건을 모아 LLM이 내 이력과의 적합도를 평가하고 상위 30건만 보여 주는 도구입니다. AI 판단을 사람 판단 20건과 비교했습니다.</p>
+              <div class="t-stats">
+                <div><b>75%</b><span>사람 판단과 일치율 (20건)</span></div>
+              </div>
+              <span class="cta">자세히 보기</span>
+            </a>
+            <a class="tcard" href="projects/medical-voice-charting.html" data-key="medical-voice-charting">
+              <h4>Medical Voice Charting</h4>
+              <p class="t-desc">Whisper(STT)와 로컬 LLM으로 진료 구술을 SOAP 노트로 정리합니다. 의료 용어를 잘못 알아듣는 경우를 직접 확인했습니다.</p>
+              <span class="cta">자세히 보기</span>
+            </a>
+          </div>
+        </div>
 
-  <a class="featured" href="projects/used-vehicle-price.html">
-    <div>
-      <div class="kicker">FEATURED · Machine Learning</div>
-      <h3>중고차 시세 예측 모델</h3>
-      <p class="desc">중고차 매물 426,880건을 정제해 시세 예측 모델을 만들고, 반복 게시된 중복 매물이 점수를 부풀리는 문제를 찾아 정직한 평가 방식으로 비교했습니다. MLflow로 실험을 관리하고, 80% 시세 구간을 돌려주는 API와 브라우저에서 바로 시세를 계산해 보는 체험 페이지까지 만들었습니다.</p>
-      <span class="cta">모델링 과정 자세히 보기</span>
-    </div>
-    <div class="stats">
-      <div class="stat-box">
-        <div class="model">오차율 중앙값</div>
-        <div class="val">18.7% → 12.4%</div>
-        <div class="metric-label">시세표 방식 대비 (XGBoost)</div>
-      </div>
-      <div class="stat-box">
-        <div class="model">80% 시세 구간 포함률</div>
-        <div class="val">80.3%</div>
-        <div class="metric-label">보정 전 75.1%</div>
-      </div>
-    </div>
-  </a>
+        <div class="theme" id="theme-ops" data-theme="ops">
+          <div class="theme-head">
+            <h3>제조·운영 모니터링</h3>
+            <p>공장 센서, 제품 이미지, 서버 상태에서 이상을 잡고 원인을 좁혔습니다.</p>
+          </div>
+          <div class="theme-grid">
+            <a class="tcard" href="projects/process-anomaly-rca.html" data-key="process-anomaly-rca">
+              <h4>공정 이상 탐지 · 근본 원인 분석(RCA)</h4>
+              <p class="t-desc">센서 경보가 울리면 진짜 이상인지, 어느 센서부터 볼지, 비슷한 과거 고장은 무엇인지 찾아 점검 보고서로 정리합니다.</p>
+              <div class="t-stats">
+                <div><b>8 / 11</b><span>정답 원인 1순위 적중 (SHAP 방식 5 / 11)</span></div>
+                <div><b>44% → 78%</b><span>유사 과거 사례 1순위 적중</span></div>
+              </div>
+              <span class="cta">자세히 보기</span>
+            </a>
+            <a class="tcard" href="projects/industrial-defect-inspection.html" data-key="industrial-defect-inspection">
+              <h4>Industrial Defect Inspection</h4>
+              <p class="t-desc">지도학습(YOLOv8)과 비지도학습(PatchCore)을 같은 데이터로 비교해, 두 모델이 서로 반대 지점에서 약하다는 것을 픽셀 단위로 확인했습니다.</p>
+              <div class="t-stats">
+                <div><b>0.993</b><span>PatchCore F1 (위치 특정은 약함, IoU 0.032)</span></div>
+                <div><b>0.714</b><span>YOLOv8 F1 (crack 결함 recall 0.143)</span></div>
+              </div>
+              <span class="cta">자세히 보기</span>
+            </a>
+            <a class="tcard" href="projects/zabbix-monitoring.html" data-key="zabbix-monitoring">
+              <h4>Zabbix Docker Monitoring Lab</h4>
+              <p class="t-desc">Docker Compose로 Zabbix 모니터링을 구축하고, REST API로 호스트·템플릿 등록을 자동화했습니다. CPU 부하 테스트로 알림까지 확인했습니다.</p>
+              <span class="cta">자세히 보기</span>
+            </a>
+          </div>
+        </div>
 
-  <a class="featured" href="projects/corporate-default-prediction.html">
-    <div>
-      <div class="kicker">FEATURED · Credit Risk</div>
-      <h3>기업 부도 예측과 신용리스크 측정</h3>
-      <p class="desc">재무비율로 기업의 부도확률(PD)을 예측하고, 등급별 통계 검정으로 PD 과소추정을 찾아 보정했습니다. 보정된 PD로 예상손실, 신용 VaR와 필요 자본, 불황 시나리오별 손실까지 계산해 금융기관이 PD를 쓰는 흐름을 따라갔습니다.</p>
-      <span class="cta">분석 과정 자세히 보기</span>
-    </div>
-    <div class="stats">
-      <div class="stat-box">
-        <div class="model">모형 검증 (평가 데이터)</div>
-        <div class="val">9 / 9 등급 적합</div>
-        <div class="metric-label">보정 전 개발 데이터: 4등급 경고</div>
-      </div>
-      <div class="stat-box">
-        <div class="model">99.9% 신용 VaR</div>
-        <div class="val">88.2억</div>
-        <div class="metric-label">노출 1,364억 · 바젤 IRB 공식과 ±5% 이내 일치</div>
-      </div>
-    </div>
-  </a>
+        <div class="theme" id="theme-early" data-theme="early">
+          <div class="theme-head">
+            <h3>KDT 과정·초기 프로젝트</h3>
+            <p>코딩을 배우며 팀으로 만든 서비스와 초기 개인 프로젝트입니다.</p>
+          </div>
+          <div class="theme-grid">
+            <a class="tcard" href="projects/planup.html" data-key="planup">
+              <h4>PLAN UP</h4>
+              <p class="t-desc">채용공고 주소를 넣으면 마감일을 뽑아 캘린더로 관리하는 앱입니다. 크롤링 서버와 일정 기능을 맡았고, Google Play에 출시했습니다.</p>
+              <span class="cta">자세히 보기</span>
+            </a>
+            <a class="tcard" href="projects/bookhub.html" data-key="bookhub">
+              <h4>BookHub</h4>
+              <p class="t-desc">서울 구립 도서관 여러 곳의 소장 도서를 한 화면에서 검색하는 웹 플랫폼입니다. 도서 검색과 신착·인기 도서 목록을 맡았습니다.</p>
+              <span class="cta">자세히 보기</span>
+            </a>
+            <a class="tcard" href="https://github.com/sung-ju-park/DoctorChat_frontend" target="_blank" rel="noopener" data-key="doctorchat">
+              <h4>DoctorChat</h4>
+              <p class="t-desc">증상을 듣고 진료과를 추천하는 의료 상담 챗봇입니다. 모델을 연결해 실시간으로 답하는 FastAPI 서버를 맡았습니다.</p>
+              <span class="cta">GitHub에서 보기</span>
+            </a>
+            <a class="tcard" href="https://github.com/sung-ju-park/MotorShot" target="_blank" rel="noopener" data-key="motorshot">
+              <h4>MotorShot</h4>
+              <p class="t-desc">YOLOv8로 영상 속 헬멧 미착용 등을 탐지하는 서비스입니다. 탐지 결과가 화면에 전달되도록 OpenCV·FastAPI 연동을 맡았습니다.</p>
+              <span class="cta">GitHub에서 보기</span>
+            </a>
+            <a class="tcard" href="https://github.com/sung-ju-park/CelebMatch-AI" target="_blank" rel="noopener" data-key="celebmatch">
+              <h4>CelebMatch-AI</h4>
+              <p class="t-desc">얼굴을 찾고(MTCNN) 특징을 뽑아(VGG16) 닮은 연예인을 찾아 주는 개인 프로젝트입니다.</p>
+              <span class="cta">GitHub에서 보기</span>
+            </a>
+          </div>
+        </div>
 
-  <a class="featured" href="projects/telco-churn-retention.html">
-    <div>
-      <div class="kicker">FEATURED · Churn &amp; Decision</div>
-      <h3>통신사 고객 해지 예측과 방어 대상 선정</h3>
-      <p class="desc">고객 7,043명의 가입 정보로 해지 확률을 예측하고, '해지 확률 × 지킬 수 있는 매출 − 혜택 비용'으로 누구에게 연락할지 정했습니다. 해지 가중치가 확률을 부풀려 연락을 늘린다는 것을 확인하고, SQL로 상담원용 연락 리스트를 뽑고, 혜택 효과를 재는 실험 설계와 운영 모니터링까지 정리했습니다.</p>
-      <span class="cta">분석 과정 자세히 보기</span>
-    </div>
-    <div class="stats">
-      <div class="stat-box">
-        <div class="model">확률 상위 42% 방식 대비</div>
-        <div class="val">+$2,998</div>
-        <div class="metric-label">평가 고객 1,409명 · 95% 신뢰구간 $1,054 ~ $5,008</div>
-      </div>
-      <div class="stat-box">
-        <div class="model">해지 가중치를 주면</div>
-        <div class="val">26% → 41%</div>
-        <div class="metric-label">평균 예측 확률 (실제 해지율 26.5%, AUROC는 그대로)</div>
-      </div>
-    </div>
-  </a>
-
-  <a class="featured" href="projects/process-mining.html">
-    <div>
-      <div class="kicker">FEATURED · Process Mining</div>
-      <h3>지급 요청 결재 프로세스 진단</h3>
-      <p class="desc">실제 업무 로그 6,886건으로 결재 흐름을 복원해, 지연의 절반이 결재가 끝난 뒤 지급 배치에서 생긴다는 걸 찾고 마감 시간 가정을 데이터로 비교해 가장 잘 맞는 조건 위에서 개선 효과를 시뮬레이션했습니다.</p>
-      <span class="cta">분석 과정 자세히 보기</span>
-    </div>
-    <div class="stats">
-      <div class="stat-box">
-        <div class="model">지급까지 기간 (중앙값)</div>
-        <div class="val">9.2일 → 4.3일</div>
-        <div class="metric-label">개선 시나리오 3가지 적용 시</div>
-      </div>
-      <div class="stat-box">
-        <div class="model">지급 시각 재현율 (24시간 마감 가정)</div>
-        <div class="val">88.9%</div>
-        <div class="metric-label">가정 없이 계산 시 51.1%</div>
-      </div>
-    </div>
-  </a>
-
-  <a class="featured" href="projects/industrial-defect-inspection.html">
-    <div>
-      <div class="kicker">FEATURED · Computer Vision</div>
-      <h3>Industrial Defect Inspection</h3>
-      <p class="desc">지도학습(YOLOv8)과 비지도학습(PatchCore)으로 같은 데이터를 비교해, 두 모델이 정확히 반대 지점에서 약하다는 걸 pixel 단위 분석으로 밝혀냈습니다.</p>
-      <span class="cta">비교 분석 자세히 보기</span>
-    </div>
-    <div class="stats">
-      <div class="stat-box">
-        <div class="model">PatchCore</div>
-        <div class="val">0.993</div>
-        <div class="metric-label">F1 · 위치 특정은 약함 (IoU 0.032)</div>
-      </div>
-      <div class="stat-box">
-        <div class="model">YOLOv8</div>
-        <div class="val">0.714</div>
-        <div class="metric-label">F1 · crack 결함 recall 0.143</div>
       </div>
     </div>
-  </a>
-
-  <div class="grid-2">
-
-    <a class="card" href="projects/job-fit-scanner.html">
-      <div class="thumb"><img src="assets/job-fit-scanner-thumb.png" alt="Job Fit Scanner 실행 결과 화면"></div>
-      <div class="body">
-        <h3>Job Fit Scanner</h3>
-        <p class="desc">조건 검색 결과 403건을 자동으로 모아 LLM이 내 이력과의 적합도를 평가하고 상위 30건만 보여주는 도구. SQLite 3개 테이블로 이미 평가한 공고는 SQL로 걸러 새 공고만 평가. AI 판단을 사람 판단 20건과 비교해 일치율 75%를 확인.</p>
-        <span class="cta">자세히 보기</span>
-      </div>
-    </a>
-
-    <a class="card" href="projects/medical-voice-charting.html">
-      <div class="thumb"><img src="assets/medical-voice-charting-banner.svg" alt="Medical Voice Charting 배너"></div>
-      <div class="body">
-        <h3>Medical Voice Charting</h3>
-        <p class="desc">Whisper(STT) + 로컬 LLM으로 진료 구술을 SOAP 노트로 자동 정리. 의료 용어 오인식을 직접 확인하며 AI 출력 검증의 필요성을 배운 프로젝트.</p>
-        <span class="cta">자세히 보기</span>
-      </div>
-    </a>
-
-    <a class="card" href="projects/zabbix-monitoring.html">
-      <div class="thumb"><img src="assets/zabbix-monitoring-banner.svg" alt="Zabbix Docker Monitoring Lab 배너"></div>
-      <div class="body">
-        <h3>Zabbix Docker Monitoring Lab</h3>
-        <p class="desc">Docker Compose로 Zabbix 모니터링 스택을 구축하고, REST API로 호스트·템플릿 등록을 자동화. CPU 부하 테스트로 트리거·알림 동작까지 직접 검증.</p>
-        <span class="cta">자세히 보기</span>
-      </div>
-    </a>
-
-    <a class="card" href="projects/planup.html">
-      <div class="thumb"><img src="https://github.com/sung-ju-park/PlanUP_frontend/raw/main/%EA%B5%AC%EB%8F%99%ED%99%94%EB%A9%B4.gif" alt="PLAN UP 구동 화면"></div>
-      <div class="body">
-        <h3>PLAN UP</h3>
-        <p class="desc">채용 공고 URL을 넣으면 마감일을 자동으로 추출해 캘린더로 관리하는 취업준비생용 일정관리 앱. 크롤링 서버와 일정 기능을 담당.</p>
-        <span class="cta">자세히 보기</span>
-      </div>
-    </a>
-
-    <a class="card" href="projects/seoul-population.html">
-      <div class="thumb"><img src="https://github.com/sung-ju-park/-seoul-population-Public/raw/main/screenshots/20260731_131519.png" alt="Seoul Population Dashboard 화면"></div>
-      <div class="body">
-        <h3>Seoul Population Dashboard</h3>
-        <p class="desc">구별 인구 데이터를 수집·정제해 Power BI로 시각화. 데이터가 25개 구 중 13개만 포함된 상태에서 비율 계산이 틀어지지 않도록 설계한 것이 핵심.</p>
-        <span class="cta">자세히 보기</span>
-      </div>
-    </a>
-
   </div>
-
-  <p class="more-projects">
-    More Projects:
-    <a href="https://github.com/sung-ju-park/DoctorChat_frontend" target="_blank" rel="noopener">DoctorChat</a><span class="sep">·</span>
-    <a href="projects/bookhub.html">BookHub</a><span class="sep">·</span>
-    <a href="https://github.com/sung-ju-park/MotorShot" target="_blank" rel="noopener">Motorshot</a><span class="sep">·</span>
-    <a href="https://github.com/sung-ju-park/CelebMatch-AI" target="_blank" rel="noopener">CelebMatch-AI</a>
-  </p>
 </section>
 
 <section class="wrap" id="skills">
@@ -474,100 +409,180 @@
 <footer>© 박성주</footer>
 
 <script>
-/* 지원 직무에 맞춰 첫 화면을 바꿉니다. ?view=data 또는 ?view=ai, 주소에 없으면 전체 화면 그대로. */
+/* 프로젝트 영역: 원통형 슬라이드 + 테마 메뉴. ?view=data / ?view=ai 이면 순서와 소개 문구를 바꿉니다. */
 (function () {
   var VIEWS = {
     data: {
       title: '박성주 — Data · Analysis',
       role: 'Data · Analysis · Validation',
       pitch: '금융·운영 데이터를 분석하고, 숫자가 맞는지 끝까지 검증합니다.',
-      heading: 'Selected Projects · 데이터 분석·검증',
-      featured: ['fund-nav-validation', 'corporate-default-prediction', 'telco-churn-retention',
-                 'process-anomaly-rca', 'process-mining', 'els-pricing-validation'],
-      cards: ['seoul-population']
+      themes: ['finance', 'analysis', 'ops', 'ai', 'early'],
+      orbit: ['fund-nav-validation', 'corporate-default-prediction', 'telco-churn-retention', 'process-mining',
+              'process-anomaly-rca', 'els-pricing-validation', 'used-vehicle-price', 'rule-agent', 'smartdoc-ai', 'fixdesk']
     },
     ai: {
       title: '박성주 — AI · Automation',
       role: 'AI · Automation · Validation',
       pitch: '업무 문제를 LLM과 자동화로 풀고, 결과가 맞는지 끝까지 검증합니다.',
-      heading: 'Selected Projects · AI 서비스·업무 자동화',
-      featured: ['rule-agent', 'smartdoc-ai', 'fixdesk', 'process-anomaly-rca',
-                 'industrial-defect-inspection', 'used-vehicle-price'],
-      cards: ['job-fit-scanner', 'medical-voice-charting', 'zabbix-monitoring']
+      themes: ['ai', 'ops', 'analysis', 'finance', 'early'],
+      orbit: ['rule-agent', 'smartdoc-ai', 'fixdesk', 'process-anomaly-rca', 'industrial-defect-inspection',
+              'used-vehicle-price', 'fund-nav-validation', 'telco-churn-retention', 'corporate-default-prediction', 'process-mining']
     }
   };
+  var DEFAULT_ORBIT = ['fund-nav-validation', 'rule-agent', 'process-anomaly-rca', 'telco-churn-retention', 'smartdoc-ai',
+                       'corporate-default-prediction', 'fixdesk', 'process-mining', 'els-pricing-validation', 'industrial-defect-inspection'];
 
   var view = null;
   try {
     var q = new URLSearchParams(location.search).get('view');
     if (q === 'all') { sessionStorage.removeItem('pfView'); }
     else if (VIEWS[q]) { view = q; sessionStorage.setItem('pfView', q); }
-    else if (!q) { view = VIEWS[sessionStorage.getItem('pfView')] ? sessionStorage.getItem('pfView') : null; }
+    else if (!q && VIEWS[sessionStorage.getItem('pfView')]) { view = sessionStorage.getItem('pfView'); }
   } catch (e) { /* 저장소를 못 쓰면 주소 값만 따릅니다 */ }
-  if (!view) return;
-  var cfg = VIEWS[view];
+  var cfg = view ? VIEWS[view] : null;
 
-  function key(a) {
-    var m = (a.getAttribute('href') || '').match(/projects\/([^\/.]+)/);
-    return m ? m[1] : null;
+  var themesBox = document.querySelector('.themes');
+  var navBox = document.querySelector('.theme-nav');
+
+  if (cfg) {
+    document.title = cfg.title;
+    document.querySelector('.hero .role').textContent = cfg.role;
+    document.querySelector('.hero .pitch').textContent = cfg.pitch;
+    cfg.themes.forEach(function (t) {
+      themesBox.appendChild(document.getElementById('theme-' + t));
+      navBox.appendChild(navBox.querySelector('a[data-theme="' + t + '"]'));
+    });
+    var all = document.createElement('a');
+    all.className = 'theme-nav-all';
+    all.href = '?view=all#projects';
+    all.textContent = '전체 순서로 보기';
+    navBox.appendChild(all);
   }
 
-  document.title = cfg.title;
-  var role = document.querySelector('.hero .role');
-  var pitch = document.querySelector('.hero .pitch');
-  if (role) role.textContent = cfg.role;
-  if (pitch) pitch.textContent = cfg.pitch;
+  /* ---------- 테마 메뉴: 지금 보고 있는 테마 표시 ---------- */
+  var navLinks = Array.prototype.slice.call(navBox.querySelectorAll('a[data-theme]'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          navLinks.forEach(function (a) {
+            var on = a.dataset.theme === en.target.dataset.theme;
+            a.classList.toggle('active', on);
+            if (on && navBox.scrollWidth > navBox.clientWidth) navBox.scrollTo({ left: a.offsetLeft - 32, behavior: 'smooth' });
+          });
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    Array.prototype.forEach.call(document.querySelectorAll('.theme'), function (s) { io.observe(s); });
+  }
 
-  var section = document.getElementById('projects');
-  var heading = section.querySelector('.section-title');
-  heading.textContent = cfg.heading;
+  /* ---------- 원통형 슬라이드 ---------- */
+  var stage = document.querySelector('.orbit-stage');
+  var ring = document.querySelector('.orbit-ring');
+  var countEl = document.querySelector('.orbit-count');
+  var order = cfg ? cfg.orbit : DEFAULT_ORBIT;
+  var slides = [];
 
-  var others = [];
-  var featured = Array.prototype.slice.call(section.querySelectorAll(':scope > a.featured'));
-  var byKey = {};
-  featured.forEach(function (a) { byKey[key(a)] = a; a.remove(); });
-
-  var anchor = heading;
-  cfg.featured.forEach(function (k) {
-    if (byKey[k]) { anchor.after(byKey[k]); anchor = byKey[k]; delete byKey[k]; }
+  order.forEach(function (key) {
+    var card = document.querySelector('.tcard[data-key="' + key + '"]');
+    if (!card) return;
+    var theme = card.closest('.theme');
+    var s = card.cloneNode(true);
+    s.className = 'slide';
+    s.removeAttribute('data-key');
+    var kicker = document.createElement('div');
+    kicker.className = 'slide-kicker';
+    kicker.textContent = theme.querySelector('.theme-head h3').textContent;
+    s.insertBefore(kicker, s.firstChild);
+    s.setAttribute('aria-roledescription', 'slide');
+    s.setAttribute('draggable', 'false');
+    ring.appendChild(s);
+    slides.push(s);
   });
-  Object.keys(byKey).forEach(function (k) { others.push(byKey[k]); });
 
-  var grid = section.querySelector('.grid-2');
-  var cards = Array.prototype.slice.call(grid.querySelectorAll('a.card'));
-  var cardByKey = {};
-  cards.forEach(function (a) { cardByKey[key(a)] = a; a.remove(); });
-  cfg.cards.forEach(function (k) {
-    if (cardByKey[k]) { grid.appendChild(cardByKey[k]); delete cardByKey[k]; }
-  });
-  Object.keys(cardByKey).forEach(function (k) { others.push(cardByKey[k]); });
-  if (!grid.children.length) grid.remove();
+  var n = slides.length;
+  if (!n) return;
+  var step = 360 / n;
+  var index = 0;
+  var radius = 0;
+  var slideW = 0;
 
-  var more = section.querySelector('.more-projects');
-  var extra = document.createElement('p');
-  extra.className = 'more-projects';
-  extra.appendChild(document.createTextNode('그 밖의 프로젝트: '));
-  others.forEach(function (a, i) {
-    var link = document.createElement('a');
-    link.href = a.getAttribute('href');
-    link.textContent = a.querySelector('h3').textContent.split(' · ')[0];
-    if (i) { var s = document.createElement('span'); s.className = 'sep'; s.textContent = '/'; extra.appendChild(s); }
-    extra.appendChild(link);
-  });
-  Array.prototype.slice.call(more.querySelectorAll('a')).forEach(function (a) {
-    var s = document.createElement('span'); s.className = 'sep'; s.textContent = '/'; extra.appendChild(s);
-    extra.appendChild(a);
-  });
-  more.replaceWith(extra);
-  more = extra;
+  function layout() {
+    slideW = slides[0].offsetWidth;
+    radius = Math.round((slideW / 2 + 34) / Math.tan(Math.PI / n));
+    var h = 0;
+    slides.forEach(function (s, i) {
+      s.style.transform = 'rotateY(' + (i * step) + 'deg) translateZ(' + radius + 'px)';
+      h = Math.max(h, s.offsetHeight);
+    });
+    stage.style.height = (h + 40) + 'px';
+    render(0);
+  }
 
-  var all = document.createElement('p');
-  all.className = 'more-projects';
-  var allLink = document.createElement('a');
-  allLink.href = '?view=all#projects';
-  allLink.textContent = '전체 프로젝트 보기';
-  all.appendChild(allLink);
-  more.after(all);
+  function norm(i) { return ((i % n) + n) % n; }
+
+  function render(extraDeg) {
+    ring.style.transform = 'translateZ(' + (-radius) + 'px) rotateY(' + (-(index * step) + extraDeg) + 'deg)';
+    var cur = norm(index);
+    slides.forEach(function (s, i) {
+      var d = Math.min(norm(i - cur), norm(cur - i));
+      s.classList.toggle('is-center', d === 0);
+      s.classList.toggle('is-side', d === 1);
+      s.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+      s.tabIndex = d === 0 ? 0 : -1;
+    });
+    countEl.textContent = (cur + 1) + ' / ' + n;
+  }
+
+  function go(delta) { index += delta; render(0); }
+
+  document.querySelector('.orbit-btn.prev').addEventListener('click', function () { go(-1); });
+  document.querySelector('.orbit-btn.next').addEventListener('click', function () { go(1); });
+  stage.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+  });
+
+  /* 끌어서 돌리기. 조금이라도 끌었으면 링크 이동은 막습니다. */
+  var startX = null, dx = 0, dragged = false;
+  stage.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    startX = e.clientX; dx = 0; dragged = false;
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (startX === null) return;
+    dx = e.clientX - startX;
+    if (Math.abs(dx) > 6 && !dragged) { dragged = true; ring.classList.add('dragging'); }
+    if (dragged) render(dx / slideW * step);
+  });
+  stage.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  function endDrag() {
+    if (startX === null) return;
+    ring.classList.remove('dragging');
+    if (dragged) {
+      var moved = Math.round(-dx / slideW * 1.1);
+      if (moved === 0 && Math.abs(dx) > 40) moved = dx < 0 ? 1 : -1;
+      go(moved);
+    }
+    startX = null;
+  }
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+  stage.addEventListener('click', function (e) {
+    var s = e.target.closest('.slide');
+    if (dragged) { e.preventDefault(); dragged = false; return; }
+    if (s && !s.classList.contains('is-center')) {
+      e.preventDefault();
+      var i = slides.indexOf(s), cur = norm(index);
+      go(norm(i - cur) === 1 ? 1 : -1);
+    }
+  });
+
+  document.documentElement.classList.add('orbit-ready');
+  layout();
+  var t;
+  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(layout, 150); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
 })();
 </script>
 
