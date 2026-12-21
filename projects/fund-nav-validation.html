@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>펀드 기준가 계산·검증 — 박성주</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="../assets/favicon-512.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .simple-table { width: 100%; border-collapse: collapse; margin: 18px 0 6px; font-size: 14px; }
+  .simple-table th { text-align: left; font-size: 12.5px; color: var(--text-faint); font-weight: 600; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+  .simple-table td { padding: 11px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .simple-table tr:last-child td { border-bottom: none; }
+  .simple-table td.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .simple-table td b { color: var(--accent-dark); }
+  .note { font-size: 13.5px; color: var(--text-soft); background: var(--surface); border-radius: var(--radius-sm); padding: 12px 16px; margin-top: 14px; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <span class="name">박성주</span>
+    <a class="back" href="../index.html#projects">← 프로젝트 목록</a>
+  </div>
+</nav>
+
+<header class="wrap detail-hero">
+  <h1>펀드 기준가 계산·검증</h1>
+  <p class="tagline">실제 은행주 주가로 펀드의 '1좌당 값(기준가)'을 매일 직접 계산하고, 계산이 틀렸을 때 알리기 전에 잡아내는 점검을 만든 뒤, 실제 ETF의 공개 기준가를 1전 단위까지 다시 계산해 본 펀드 회계 프로젝트</p>
+  <div class="tags">
+    <span class="tag">펀드 회계</span>
+    <span class="tag">기준가 산출</span>
+    <span class="tag">복식부기</span>
+    <span class="tag">대사·검증</span>
+    <span class="tag">ETF</span>
+  </div>
+</header>
+
+<section class="wrap">
+  <div class="dsec">
+    <div class="num">01 Overview</div>
+    <table class="overview-table">
+      <tr><td>기간</td><td>2026.12</td></tr>
+      <tr><td>인원</td><td>개인</td></tr>
+      <tr><td>대상</td><td>은행주 10종목으로 운영하는 가상 주식형 펀드(100억 원, 2026.06~12, 138영업일)와 실제 상장 ETF인 KODEX 은행</td></tr>
+      <tr><td>데이터</td><td>금융위원회 주식·증권상품 시세(공공데이터포털 API), 삼성자산운용 KODEX 홈페이지의 구성종목·분배금, 은행 배당 공시 기사</td></tr>
+      <tr><td>주요 기술</td><td>Python(표준 라이브러리, Decimal), matplotlib</td></tr>
+      <tr><td>GitHub</td><td><a href="https://github.com/sung-ju-park/fund-nav-validation" target="_blank" rel="noopener" style="color:var(--accent);">sung-ju-park/fund-nav-validation</a></td></tr>
+    </table>
+  </div>
+
+  <div class="dsec">
+    <div class="num">02 Problem</div>
+    <h2>공식은 한 줄인데, 숫자는 왜 틀어질까</h2>
+    <p>펀드는 매일 "오늘 1좌의 값은 얼마"인 기준가를 알려야 하고, 투자자는 그 값으로 사고팝니다. 공식은 (자산 − 부채) ÷ 좌수 한 줄이지만, 실제로는 이런 것들 때문에 숫자가 틀어집니다.</p>
+    <ul style="margin-top:10px;">
+      <li>주식을 사도 돈은 <b>2영업일 뒤</b>에 나갑니다.</li>
+      <li>오후 3시 30분 전에 넣었는지 후에 넣었는지에 따라 <b>적용되는 기준가 날짜가 다릅니다.</b></li>
+      <li>배당락일에 주가는 떨어지지만, 받을 배당금은 그날 바로 장부에 잡아야 합니다.</li>
+      <li>보수(수수료)는 매일 조금씩 쌓입니다.</li>
+    </ul>
+    <p style="margin-top:12px;">이 규칙을 직접 코드로 만들어 보면서 <b>기준가가 어떻게 만들어지고, 어디서 틀릴 수 있고, 틀리면 무엇으로 잡는지</b>를 확인하는 것이 목표였습니다.</p>
+  </div>
+
+  <div class="dsec">
+    <div class="num">03 What was done</div>
+    <div class="contribution">
+      <h4>1. 가상 펀드 운영 (펀드 회계 담당자의 일)</h4>
+      <ul>
+        <li>실제 은행주 종가로 매일 매매·결제·가입·환매·배당·보수를 <b>복식부기 장부</b>에 기록하고 기준가를 계산</li>
+        <li>가입·환매 금액은 1좌 = 1원인 '원본'과 나머지 '수익조정금'으로 나눠 기록. 매일 장부 양쪽 합계가 맞는지 스스로 확인</li>
+      </ul>
+      <h4 style="margin-top:16px;">2. 따로 다시 계산해 비교 (신탁업자의 일)</h4>
+      <ul>
+        <li>장부를 보지 않고 거래 내역과 종가만으로 기준가를 따로 계산 → <b>138일 모두 1원 단위까지 일치</b></li>
+        <li>알리기 전에 확인하는 점검 9개: 대차, 기준가 대사(0.3%), 수익률 설명, 가격 이상, 보수 재계산, 좌수 대사, 배당 권리, 현금 대사, 보유수량 대사</li>
+      </ul>
+      <h4 style="margin-top:16px;">3. 일부러 틀려 보기</h4>
+      <ul>
+        <li>실무에서 날 수 있는 실수 9종류(가격 자릿수 오입력, 배당 누락, 보수율 오입력, 결제 이중 출금 등)를 30번씩 넣고 점검이 잡는지 측정</li>
+      </ul>
+      <h4 style="margin-top:16px;">4. 실제 ETF 기준가 다시 계산</h4>
+      <ul>
+        <li>운용사가 공개한 KODEX 은행 구성종목(종목별 수량 + 현금) × 거래소 종가 ÷ 5만 좌로 공개 기준가를 재현하고, 차이가 나는 날은 원인을 하나씩 찾음</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="dsec">
+    <div class="num">04 Technical Challenge</div>
+    <h2>재현 오차 0.52%를 원인별로 나눠 0.10%까지</h2>
+    <p>구성종목 자료가 있는 날은 공개 기준가와 1전까지 맞았지만, 자료가 없는 날 직전 자료로 계산하면 차이가 큰 날(상위 10%) 기준 0.52%까지 벌어졌습니다. 차이가 튀는 날짜를 보고 원인을 하나씩 찾았습니다.</p>
+    <div class="flow">
+      <div class="node warn">11월에 −0.55%</div><span class="arrow">→</span>
+      <div class="node">신한·하나·우리·KB 배당락이 몰린 시기</div><span class="arrow">→</span>
+      <div class="node">받을 배당금이 빠져 있었음</div><span class="arrow">→</span>
+      <div class="node">배당 반영 후 0.31%</div>
+    </div>
+    <div class="flow" style="margin-top:10px;">
+      <div class="node warn">매달 말 2일만 +0.38%</div><span class="arrow">→</span>
+      <div class="node">ETF 월 분배금 크기와 같음</div><span class="arrow">→</span>
+      <div class="node">기준일 2영업일 전 종가 기준가부터 빠짐</div><span class="arrow">→</span>
+      <div class="node">반영 후 0.10%</div>
+    </div>
+    <p style="margin-top:12px;">분배금이 빠지는 시점은 분배락일(기준일 전 영업일)에 거래할 가격이 그 전날 종가 기준가이기 때문이고, 6월~11월 6번 모두 같은 규칙이었습니다. 배당락일마다 차이가 배당금만큼 튀었다가 배당표를 넣으면 사라지는 것으로, 배당표 8건의 금액과 날짜가 맞는지도 거꾸로 확인했습니다.</p>
+    <div class="detail-img"><img src="../assets/fund-replication-error.png" alt="KODEX 은행 기준가 재현 오차가 줄어든 과정"></div>
+  </div>
+
+  <div class="dsec">
+    <div class="num">05 Results</div>
+    <h2>실수 270번, 모두 알리기 전에 잡음</h2>
+    <table class="simple-table">
+      <tr><th>넣은 실수</th><th style="text-align:right;">기준가가 틀어진 정도(중간값)</th><th>처음 잡은 점검</th></tr>
+      <tr><td>가격에 0을 하나 더 입력</td><td class="n">48.3%</td><td>가격 이상</td></tr>
+      <tr><td>가격 숫자 두 자리 뒤바뀜</td><td class="n">1.24%</td><td>가격 이상</td></tr>
+      <tr><td>오늘 대신 어제 가격으로 평가</td><td class="n">0.16%</td><td>가격 이상</td></tr>
+      <tr><td>받을 배당금 누락</td><td class="n">0.16%</td><td>배당 권리</td></tr>
+      <tr><td>보수율 0.45%를 4.5%로 입력</td><td class="n">1.02%</td><td>보수 재계산</td></tr>
+      <tr><td>같은 매수를 두 번 입력</td><td class="n"><b>0.004%</b></td><td><b>보유수량 대사</b></td></tr>
+      <tr><td>결제 대금을 두 번 출금</td><td class="n"><b>0.001%</b></td><td><b>현금 대사</b></td></tr>
+      <tr><td>가입 좌수를 전날 기준가로 계산</td><td class="n">0.04%</td><td>좌수 대사</td></tr>
+      <tr><td>환매 대금을 다른 날 기준가로 계산</td><td class="n">0.05%</td><td>좌수 대사</td></tr>
+    </table>
+    <div class="note">실수 9종류 × 30번 = 270번 모두 틀린 기준가가 알려지기 전에 잡혔고, 실수가 없을 때 잘못 울린 경고는 0건이었습니다. "같은 매수를 두 번 입력"은 처음에 결제일이 돼서야 잡혔습니다. 장부에서 주식과 갚을 돈이 같이 늘어 기준가가 거의 변하지 않기 때문입니다. 실무에서 매일 하는 예탁원 잔고 대사(보유수량 대사)를 추가하자 당일에 잡혔습니다. <b>기준가끼리만 비교해서는 늦거나 못 잡는 실수가 있고, 현금·수량·좌수를 따로 맞춰 봐야 한다</b>는 것을 숫자로 확인했습니다.</div>
+    <p style="margin-top:16px;">실제 ETF 재현: 구성종목 자료가 있는 18일 중 <b>17일이 공개 기준가와 1전 단위까지 일치</b>했습니다. 남은 하루(10월 30일, 분배금 기준일)는 다시 계산한 값이 0.15%(22.25원) 높고, 그날 자료의 현금이 마이너스로 나와 있는데 이유는 확인하지 못해 그대로 남겼습니다.</p>
+  </div>
+
+  <div class="dsec">
+    <div class="num">06 Limits</div>
+    <p>주식형 펀드 한 개 범위이며 채권 평가, 해외 자산, 세금 처리는 없습니다. 보수율(연 0.80%)과 매도 세금(0.20%)은 가정한 값이고, 배당표에는 KB·신한·하나·우리 4곳만 넣었습니다. 엔진과 점검이 같은 배당표를 쓰기 때문에 배당표 자체에 빠진 것은 이 점검으로 잡히지 않습니다. 코드는 Claude와 함께 작성했고, 무엇을 계산하고 어떻게 검증할지 정하고 규정과 결과 숫자를 공개 자료와 대조하는 일은 직접 했습니다.</p>
+  </div>
+
+  <div class="dsec">
+    <div class="num">07 Architecture</div>
+    <div class="arch-flow">
+      <div class="node">공공데이터 시세 · 배당표 · 가입·환매 주문</div>
+      <div class="down">↓</div>
+      <div class="node">펀드 엔진 (복식부기 장부 · T+2 결제 · 원본/수익조정금 · 배당락 · 보수)</div>
+      <div class="down">↓</div>
+      <div class="branch">
+        <div class="node good">장부 기준가</div>
+        <div class="node good">신탁업자 방식 재계산 (장부 없이)</div>
+      </div>
+      <div class="down">↓</div>
+      <div class="node">알리기 전 점검 9개 (대사 · 가격 · 보수 · 배당 · 현금 · 수량)</div>
+      <div class="down">↓</div>
+      <div class="branch" style="margin-top:8px;">
+        <div class="node">실수 넣기 실험 (9종 × 30번)</div>
+        <div class="node">KODEX 은행 공개 기준가 재현</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dsec">
+    <div class="num">08 GitHub</div>
+    <a class="gh-button" href="https://github.com/sung-ju-park/fund-nav-validation" target="_blank" rel="noopener">View on GitHub</a>
+  </div>
+</section>
+
+<footer>© 박성주</footer>
+
+</body>
+</html>
