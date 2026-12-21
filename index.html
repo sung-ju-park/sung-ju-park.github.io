@@ -473,5 +473,103 @@
 
 <footer>© 박성주</footer>
 
+<script>
+/* 지원 직무에 맞춰 첫 화면을 바꿉니다. ?view=data 또는 ?view=ai, 주소에 없으면 전체 화면 그대로. */
+(function () {
+  var VIEWS = {
+    data: {
+      title: '박성주 — Data · Analysis',
+      role: 'Data · Analysis · Validation',
+      pitch: '금융·운영 데이터를 분석하고, 숫자가 맞는지 끝까지 검증합니다.',
+      heading: 'Selected Projects · 데이터 분석·검증',
+      featured: ['fund-nav-validation', 'corporate-default-prediction', 'telco-churn-retention',
+                 'process-anomaly-rca', 'process-mining', 'els-pricing-validation'],
+      cards: ['seoul-population']
+    },
+    ai: {
+      title: '박성주 — AI · Automation',
+      role: 'AI · Automation · Validation',
+      pitch: '업무 문제를 LLM과 자동화로 풀고, 결과가 맞는지 끝까지 검증합니다.',
+      heading: 'Selected Projects · AI 서비스·업무 자동화',
+      featured: ['rule-agent', 'smartdoc-ai', 'fixdesk', 'process-anomaly-rca',
+                 'industrial-defect-inspection', 'used-vehicle-price'],
+      cards: ['job-fit-scanner', 'medical-voice-charting', 'zabbix-monitoring']
+    }
+  };
+
+  var view = null;
+  try {
+    var q = new URLSearchParams(location.search).get('view');
+    if (q === 'all') { sessionStorage.removeItem('pfView'); }
+    else if (VIEWS[q]) { view = q; sessionStorage.setItem('pfView', q); }
+    else if (!q) { view = VIEWS[sessionStorage.getItem('pfView')] ? sessionStorage.getItem('pfView') : null; }
+  } catch (e) { /* 저장소를 못 쓰면 주소 값만 따릅니다 */ }
+  if (!view) return;
+  var cfg = VIEWS[view];
+
+  function key(a) {
+    var m = (a.getAttribute('href') || '').match(/projects\/([^\/.]+)/);
+    return m ? m[1] : null;
+  }
+
+  document.title = cfg.title;
+  var role = document.querySelector('.hero .role');
+  var pitch = document.querySelector('.hero .pitch');
+  if (role) role.textContent = cfg.role;
+  if (pitch) pitch.textContent = cfg.pitch;
+
+  var section = document.getElementById('projects');
+  var heading = section.querySelector('.section-title');
+  heading.textContent = cfg.heading;
+
+  var others = [];
+  var featured = Array.prototype.slice.call(section.querySelectorAll(':scope > a.featured'));
+  var byKey = {};
+  featured.forEach(function (a) { byKey[key(a)] = a; a.remove(); });
+
+  var anchor = heading;
+  cfg.featured.forEach(function (k) {
+    if (byKey[k]) { anchor.after(byKey[k]); anchor = byKey[k]; delete byKey[k]; }
+  });
+  Object.keys(byKey).forEach(function (k) { others.push(byKey[k]); });
+
+  var grid = section.querySelector('.grid-2');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('a.card'));
+  var cardByKey = {};
+  cards.forEach(function (a) { cardByKey[key(a)] = a; a.remove(); });
+  cfg.cards.forEach(function (k) {
+    if (cardByKey[k]) { grid.appendChild(cardByKey[k]); delete cardByKey[k]; }
+  });
+  Object.keys(cardByKey).forEach(function (k) { others.push(cardByKey[k]); });
+  if (!grid.children.length) grid.remove();
+
+  var more = section.querySelector('.more-projects');
+  var extra = document.createElement('p');
+  extra.className = 'more-projects';
+  extra.appendChild(document.createTextNode('그 밖의 프로젝트: '));
+  others.forEach(function (a, i) {
+    var link = document.createElement('a');
+    link.href = a.getAttribute('href');
+    link.textContent = a.querySelector('h3').textContent.split(' · ')[0];
+    if (i) { var s = document.createElement('span'); s.className = 'sep'; s.textContent = '/'; extra.appendChild(s); }
+    extra.appendChild(link);
+  });
+  Array.prototype.slice.call(more.querySelectorAll('a')).forEach(function (a) {
+    var s = document.createElement('span'); s.className = 'sep'; s.textContent = '/'; extra.appendChild(s);
+    extra.appendChild(a);
+  });
+  more.replaceWith(extra);
+  more = extra;
+
+  var all = document.createElement('p');
+  all.className = 'more-projects';
+  var allLink = document.createElement('a');
+  allLink.href = '?view=all#projects';
+  allLink.textContent = '전체 프로젝트 보기';
+  all.appendChild(allLink);
+  more.after(all);
+})();
+</script>
+
 </body>
 </html>
