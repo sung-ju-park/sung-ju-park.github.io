@@ -513,17 +513,20 @@
   var slideW = 0;
 
   var wide = false;
+  var PERSPECTIVE = 1800;
   function layout() {
     var stageW = stage.clientWidth;
     wide = stageW >= 760;
-    slideW = wide ? Math.min(316, Math.floor((stageW - 72) / 3.1)) : Math.floor(stageW * 0.8);
-    radius = Math.round((slideW / 2 + (wide ? 16 : 34)) / Math.tan(Math.PI / n));
+    slideW = wide ? Math.min(316, Math.floor((stageW - 40) / 3.08)) : Math.floor(stageW * 0.8);
+    /* 원통 위를 돌되 카드는 항상 정면을 보게 둡니다. 양옆 카드의 중심이 (카드 폭 + 간격)만큼 떨어지도록 반지름을 맞춥니다. */
+    var target = slideW + (wide ? 22 : 40), sin = Math.sin(step * Math.PI / 180), cos = Math.cos(step * Math.PI / 180);
+    radius = target / sin;
+    for (var k = 0; k < 8; k++) radius = target * (PERSPECTIVE + radius * (1 - cos)) / (PERSPECTIVE * sin);
     var h = 0;
-    slides.forEach(function (s, i) {
+    slides.forEach(function (s) {
       s.style.width = slideW + 'px';
       s.style.marginLeft = (-slideW / 2) + 'px';
       s.style.height = 'auto';
-      s.style.transform = 'rotateY(' + (i * step) + 'deg) translateZ(' + radius + 'px)';
     });
     slides.forEach(function (s) { h = Math.max(h, s.offsetHeight); });
     slides.forEach(function (s) { s.style.height = h + 'px'; });
@@ -535,13 +538,17 @@
   function norm(i) { return ((i % n) + n) % n; }
 
   function render(extraDeg) {
-    ring.style.transform = 'translateZ(' + (-radius) + 'px) rotateY(' + (-(index * step) + extraDeg) + 'deg)';
     var cur = norm(index);
     slides.forEach(function (s, i) {
-      var d = Math.min(norm(i - cur), norm(cur - i));
+      var rel = norm(i - cur);
+      if (rel > n / 2) rel -= n;
+      var th = (rel * step + extraDeg) * Math.PI / 180;
+      var x = radius * Math.sin(th), z = radius * (Math.cos(th) - 1);
+      s.style.transform = 'translate3d(' + x.toFixed(1) + 'px, 0, ' + z.toFixed(1) + 'px)';
+      var d = Math.abs(rel);
       s.classList.toggle('is-center', d === 0);
       s.classList.toggle('is-side', d === 1);
-      s.classList.toggle('is-far', d === 2);
+      s.classList.toggle('is-far', d >= 2);
       var visible = d === 0 || (wide && d === 1);
       s.setAttribute('aria-hidden', visible ? 'false' : 'true');
       s.tabIndex = visible ? 0 : -1;
