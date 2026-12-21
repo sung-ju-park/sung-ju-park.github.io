@@ -122,6 +122,18 @@
 <section class="wrap" id="projects">
   <h2 class="section-title">Projects</h2>
 
+  <div class="orbit" aria-roledescription="carousel" aria-label="대표 프로젝트">
+    <div class="orbit-stage" tabindex="0">
+      <div class="orbit-ring"></div>
+    </div>
+    <div class="orbit-controls">
+      <button type="button" class="orbit-btn prev" aria-label="이전 프로젝트">&#8592;</button>
+      <span class="orbit-count" aria-live="polite"></span>
+      <button type="button" class="orbit-btn next" aria-label="다음 프로젝트">&#8594;</button>
+    </div>
+    <p class="orbit-hint">옆으로 끌거나 화살표를 눌러 대표 프로젝트를 넘겨 보세요.</p>
+  </div>
+
   <div class="proj-layout">
     <aside class="theme-aside">
       <nav class="theme-nav" aria-label="프로젝트 테마">
@@ -135,18 +147,6 @@
     </aside>
 
     <div class="proj-main">
-      <div class="orbit" aria-roledescription="carousel" aria-label="대표 프로젝트">
-        <div class="orbit-stage" tabindex="0">
-          <div class="orbit-ring"></div>
-        </div>
-        <div class="orbit-controls">
-          <button type="button" class="orbit-btn prev" aria-label="이전 프로젝트">&#8592;</button>
-          <span class="orbit-count" aria-live="polite"></span>
-          <button type="button" class="orbit-btn next" aria-label="다음 프로젝트">&#8594;</button>
-        </div>
-        <p class="orbit-hint">옆으로 끌거나 화살표를 눌러 넘겨 보세요.</p>
-      </div>
-
       <div class="themes">
 
         <div class="theme" id="theme-finance" data-theme="finance">
@@ -351,23 +351,27 @@
   <div class="skills-grid">
     <div class="skill-col">
       <h4>DATA</h4>
-      <ul><li>Python</li><li>SQL</li><li>Pandas</li><li>Numpy</li><li>Power BI</li><li>SAS</li><li>pm4py (Process Mining)</li><li>statsmodels</li></ul>
+      <ul><li>Python</li><li>SQL</li><li>Pandas</li><li>NumPy</li><li>SciPy</li><li>statsmodels</li><li>Matplotlib · Plotly</li><li>Power BI</li><li>SAS</li><li>pm4py (Process Mining)</li></ul>
+    </div>
+    <div class="skill-col">
+      <h4>FINANCE</h4>
+      <ul><li>펀드 기준가 산출·대사</li><li>복식부기 장부 설계</li><li>파생상품 가격 계산 (몬테카를로·유한차분법)</li><li>QuantLib</li><li>신용리스크 (PD·예상손실·신용 VaR)</li></ul>
     </div>
     <div class="skill-col">
       <h4>AI / ML</h4>
-      <ul><li>PyTorch</li><li>TensorFlow</li><li>XGBoost</li><li>scikit-learn</li><li>SHAP</li><li>YOLOv8</li><li>OpenCV</li><li>Whisper</li></ul>
+      <ul><li>scikit-learn</li><li>XGBoost</li><li>SHAP</li><li>PyTorch</li><li>TensorFlow</li><li>YOLOv8</li><li>PatchCore (anomalib)</li><li>OpenCV</li><li>Whisper</li><li>Tesseract OCR</li></ul>
     </div>
     <div class="skill-col">
       <h4>LLM / AGENT</h4>
-      <ul><li>Claude Code</li><li>RAG</li><li>LangChain</li><li>LangGraph</li><li>Ollama</li><li>Gemini API</li><li>MCP</li></ul>
+      <ul><li>Claude Code</li><li>RAG</li><li>LangChain</li><li>LangGraph</li><li>Chroma (Vector DB)</li><li>Ollama</li><li>Gemini API</li><li>MCP</li></ul>
     </div>
     <div class="skill-col">
       <h4>WEB / BACKEND</h4>
-      <ul><li>FastAPI</li><li>React</li><li>Node.js</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Streamlit</li></ul>
+      <ul><li>FastAPI</li><li>Streamlit</li><li>React</li><li>Node.js</li><li>JavaScript</li><li>HTML · CSS</li><li>BeautifulSoup · Puppeteer (수집)</li></ul>
     </div>
     <div class="skill-col">
       <h4>DATABASE / TOOLS</h4>
-      <ul><li>MySQL</li><li>MongoDB</li><li>Git</li><li>Docker</li><li>MLflow</li><li>Zabbix</li></ul>
+      <ul><li>MySQL</li><li>SQLite</li><li>MongoDB</li><li>Git</li><li>GitHub Actions (테스트 자동화)</li><li>pytest</li><li>Docker</li><li>MLflow</li><li>Make · Google Sheets</li><li>Zabbix</li></ul>
     </div>
   </div>
 </section>
@@ -507,15 +511,23 @@
   var radius = 0;
   var slideW = 0;
 
+  var wide = false;
   function layout() {
-    slideW = slides[0].offsetWidth;
-    radius = Math.round((slideW / 2 + 34) / Math.tan(Math.PI / n));
+    var stageW = stage.clientWidth;
+    wide = stageW >= 760;
+    slideW = wide ? Math.min(316, Math.floor((stageW - 72) / 3.1)) : Math.floor(stageW * 0.8);
+    radius = Math.round((slideW / 2 + (wide ? 16 : 34)) / Math.tan(Math.PI / n));
     var h = 0;
     slides.forEach(function (s, i) {
+      s.style.width = slideW + 'px';
+      s.style.marginLeft = (-slideW / 2) + 'px';
+      s.style.height = 'auto';
       s.style.transform = 'rotateY(' + (i * step) + 'deg) translateZ(' + radius + 'px)';
-      h = Math.max(h, s.offsetHeight);
     });
-    stage.style.height = (h + 40) + 'px';
+    slides.forEach(function (s) { h = Math.max(h, s.offsetHeight); });
+    slides.forEach(function (s) { s.style.height = h + 'px'; });
+    stage.style.height = (h + 48) + 'px';
+    stage.classList.toggle('is-wide', wide);
     render(0);
   }
 
@@ -528,8 +540,10 @@
       var d = Math.min(norm(i - cur), norm(cur - i));
       s.classList.toggle('is-center', d === 0);
       s.classList.toggle('is-side', d === 1);
-      s.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
-      s.tabIndex = d === 0 ? 0 : -1;
+      s.classList.toggle('is-far', d === 2);
+      var visible = d === 0 || (wide && d === 1);
+      s.setAttribute('aria-hidden', visible ? 'false' : 'true');
+      s.tabIndex = visible ? 0 : -1;
     });
     countEl.textContent = (cur + 1) + ' / ' + n;
   }
@@ -571,7 +585,7 @@
   stage.addEventListener('click', function (e) {
     var s = e.target.closest('.slide');
     if (dragged) { e.preventDefault(); dragged = false; return; }
-    if (s && !s.classList.contains('is-center')) {
+    if (s && !s.classList.contains('is-center') && !(wide && s.classList.contains('is-side'))) {
       e.preventDefault();
       var i = slides.indexOf(s), cur = norm(index);
       go(norm(i - cur) === 1 ? 1 : -1);

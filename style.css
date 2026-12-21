@@ -221,7 +221,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 700; letter-spacing: -0.02em; }
 }
 
 /* ---------- Skills ---------- */
-.skills-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; }
+.skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 36px; }
 .skill-col h4 { font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 16px; }
 .skill-col ul { list-style: none; margin: 0; padding: 0; font-size: 15px; color: var(--text-soft); }
 .skill-col li { padding: 7px 0; border-bottom: 1px solid var(--border); }
@@ -343,25 +343,35 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .theme-nav a.theme-nav-all { margin-top: 12px; font-size: 13px; color: var(--text-faint); border: 0; }
 
 /* 원통 */
-.orbit { display: none; margin-bottom: 72px; }
+.orbit { display: none; margin-bottom: 80px; }
 .orbit-ready .orbit { display: block; }
 .orbit-stage {
   position: relative; perspective: 1800px; overflow: hidden; touch-action: pan-y;
   cursor: grab; user-select: none; outline: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%);
-          mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
 }
 .orbit-stage:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
 .orbit-ring { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.22,.8,.26,1); }
 .orbit-ring.dragging { transition: none; cursor: grabbing; }
 .slide {
-  position: absolute; top: 20px; left: 50%; width: min(500px, 74%); margin-left: calc(min(500px, 74%) / -2);
+  position: absolute; top: 24px; left: 50%; width: 300px; margin-left: -150px;
   display: flex; flex-direction: column;
   background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg);
   padding: 26px 28px 24px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
   opacity: 0; pointer-events: none; transition: opacity .5s, box-shadow .3s;
 }
 .slide.is-side { opacity: .7; pointer-events: auto; cursor: pointer; }
+.slide.is-far { opacity: .25; }
+.is-wide .slide { padding: 22px 22px 20px; }
+.is-wide .slide.is-side { opacity: .92; }
+.is-wide .slide.is-side:hover { box-shadow: var(--shadow-hover); }
+.is-wide .slide h4 { font-size: 17.5px; }
+.is-wide .slide .t-desc { font-size: 13.5px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.orbit-stage .slide .t-stats { grid-template-columns: 1fr; gap: 8px; }
+.orbit-stage .slide .t-stats div { flex-direction: row; align-items: baseline; gap: 10px; padding: 10px 12px; }
+.orbit-stage .slide .t-stats b { font-size: 16px; white-space: nowrap; }
+.orbit-stage .slide .t-stats span { font-size: 11.5px; }
 .slide.is-center { opacity: 1; pointer-events: auto; box-shadow: 0 24px 48px -24px rgba(20, 23, 31, .25); }
 .slide-kicker { font-size: 12.5px; font-weight: 700; color: var(--accent); margin-bottom: 10px; }
 .slide h4 { font-size: 21px; margin-bottom: 10px; line-height: 1.35; }
@@ -416,7 +426,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   .theme-nav a.theme-nav-all { margin-top: 0; }
   .theme { scroll-margin-top: 130px; }
   .theme-grid { grid-template-columns: minmax(0, 1fr); }
-  .slide { width: 82%; margin-left: -41%; padding: 22px 20px 20px; }
+  .slide { padding: 22px 20px 20px; }
   .slide h4 { font-size: 18px; }
   .slide .t-stats b { font-size: 17px; }
 }
