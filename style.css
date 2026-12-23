@@ -441,16 +441,3 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .is-wide .slide .t-thumb { margin: -22px -22px 14px; }
 .slide .t-thumb img { pointer-events: none; -webkit-user-drag: none; }
 @media (max-width: 900px) { .slide .t-thumb { margin: -22px -20px 14px; } }
-
-/* 개인/팀·기간 */
-.t-meta { font-size: 12.5px; color: var(--text-faint); margin-bottom: 4px; font-variant-numeric: tabular-nums; }
-.slide .slide-kicker { margin-bottom: 2px; }
-.slide .t-meta { margin-bottom: 8px; }
-
-/* How I Solve 실제 사례 */
-.path-intro { color: var(--text-soft); margin: -6px 0 28px; }
-.step .desc { line-height: 1.55; }
-.path-more { text-align: center; margin: 26px 0 0; font-size: 14px; }
-.path-more a { color: var(--accent); font-weight: 600; }
-
-.exp-card-2 { margin-top: 16px; }
