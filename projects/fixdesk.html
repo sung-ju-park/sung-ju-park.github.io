@@ -51,7 +51,7 @@
   </div>
 
   <div class="dsec">
-    <div class="num">03 구현 내용</div>
+    <div class="num">03 What I did</div>
     <div class="contribution">
       <h4>What was done</h4>
       <ul>
@@ -128,7 +128,18 @@
   </div>
 
   <div class="dsec">
-    <div class="num">09 Architecture</div>
+    <div class="num">09 Limits</div>
+    <ul style="margin-top:4px;">
+      <li>평가 데이터가 30건뿐이고, 이 30건을 보면서 규칙과 검사를 고쳤습니다. 처음 보는 요청에서는 결과가 더 낮을 수 있습니다.</li>
+      <li>단지, 협력팀, 공법 단가는 가상이며, 견적은 현장 확인 뒤 확정하는 초안입니다.</li>
+      <li>사진이 판단에 얼마나 도움이 되는지는 측정하지 않았습니다.</li>
+      <li>로그인, 권한, 여러 명이 동시에 쓰는 상황은 다루지 않았습니다. 저장소는 SQLite 파일 하나입니다.</li>
+      <li>코드는 Claude·ChatGPT와 함께 작성했고, 무엇을 만들지 정하고 결과가 맞는지 확인하는 일은 직접 했습니다.</li>
+    </ul>
+  </div>
+
+  <div class="dsec">
+    <div class="num">10 Architecture</div>
     <div class="arch-flow">
       <div class="node">보수 요청 (문자 내용 · 단지 · 위치 · 사진)</div>
       <div class="down">↓</div>
@@ -147,7 +158,7 @@
   </div>
 
   <div class="dsec">
-    <div class="num">10 Demo · GitHub</div>
+    <div class="num">11 Demo · GitHub</div>
     <p style="display:flex; flex-wrap:wrap; gap:10px;"><a class="gh-button" href="https://sung-ju-park.github.io/fixdesk/" target="_blank" rel="noopener">데모 사이트 열기</a><a class="gh-button" href="https://github.com/sung-ju-park/fixdesk" target="_blank" rel="noopener">View on GitHub</a></p>
   </div>
 </section>

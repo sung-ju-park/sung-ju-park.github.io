@@ -49,7 +49,7 @@
   </div>
 
   <div class="dsec">
-    <div class="num">03 분석 내용</div>
+    <div class="num">03 What I did</div>
     <div class="contribution">
       <h4>What was done</h4>
       <ul>
@@ -94,7 +94,18 @@
   </div>
 
   <div class="dsec">
-    <div class="num">07 Architecture</div>
+    <div class="num">07 Limits</div>
+    <ul style="margin-top:4px;">
+      <li>데이터에 연도 정보가 없어 무작위로 나눠 검증했습니다. 실무처럼 과거로 학습하고 이후 기간으로 검증(out-of-time)하지는 못했습니다.</li>
+      <li>평가 데이터의 부도 기업이 44개뿐이라 평가 지표의 오차 범위가 넓습니다. 그래서 모델 비교는 교차검증을 중심으로 판단했습니다.</li>
+      <li>2000년대 대만 상장기업 데이터라 국내 기업이나 비상장기업에 그대로 쓸 수 없습니다.</li>
+      <li>예상손실과 신용 VaR에 쓴 부도 시 손실률(LGD)과 노출액(EAD)은 가정값이고, 신용 VaR는 바젤 공식을 단순화했습니다(만기 조정 생략).</li>
+      <li>코드는 Claude·ChatGPT와 함께 작성했고, 무엇을 만들지 정하고 결과가 맞는지 확인하는 일은 직접 했습니다.</li>
+    </ul>
+  </div>
+
+  <div class="dsec">
+    <div class="num">08 Architecture</div>
     <div class="arch-flow">
       <div class="node">재무비율 95개 · 기업 6,819개</div>
       <div class="down">↓</div>
@@ -116,7 +127,7 @@
   </div>
 
   <div class="dsec">
-    <div class="num">08 GitHub</div>
+    <div class="num">09 GitHub</div>
     <a class="gh-button" href="https://github.com/sung-ju-park/corporate-default-prediction" target="_blank" rel="noopener">View on GitHub</a>
   </div>
 </section>
