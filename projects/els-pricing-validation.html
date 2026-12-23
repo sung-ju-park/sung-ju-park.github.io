@@ -60,7 +60,7 @@
   </div>
 
   <div class="dsec">
-    <div class="num">03 What was done</div>
+    <div class="num">03 What I did</div>
     <div class="contribution">
       <h4>두 가지 계산 방법</h4>
       <ul>
@@ -123,7 +123,18 @@
   </div>
 
   <div class="dsec">
-    <div class="num">07 Architecture</div>
+    <div class="num">07 Limits</div>
+    <ul style="margin-top:4px;">
+      <li>금리·변동성 같은 시장 데이터는 가정값입니다.</li>
+      <li>변동성을 하나로 고정했습니다. 실제 시장에서는 많이 떨어질수록 변동성이 커지는 경향이 있어 ELS 가격이 더 낮게 나옵니다.</li>
+      <li>기초자산은 1개만 다뤘습니다. 실제로는 2~3개 지수를 묶은 ELS가 많습니다.</li>
+      <li>발행 회사의 비용과 신용위험은 넣지 않았고, 1년을 252거래일로 단순화했습니다.</li>
+      <li>코드는 Claude·ChatGPT와 함께 작성했고, 무엇을 만들지 정하고 결과가 맞는지 확인하는 일은 직접 했습니다.</li>
+    </ul>
+  </div>
+
+  <div class="dsec">
+    <div class="num">08 Architecture</div>
     <div class="arch-flow">
       <div class="node">계약 조건 · 시장 데이터 (금리커브 · 변동성 · 배당)</div>
       <div class="down">↓</div>
@@ -145,7 +156,7 @@
   </div>
 
   <div class="dsec">
-    <div class="num">08 GitHub</div>
+    <div class="num">09 GitHub</div>
     <a class="gh-button" href="https://github.com/sung-ju-park/els-pricing-validation" target="_blank" rel="noopener">View on GitHub</a>
   </div>
 </section>
