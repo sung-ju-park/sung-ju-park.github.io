@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>수요예측과 재고 시뮬레이션 — 박성주</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="../assets/favicon-512.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .simple-table { width: 100%; border-collapse: collapse; margin: 18px 0 6px; font-size: 14px; }
+  .simple-table th { text-align: left; font-size: 12.5px; color: var(--text-faint); font-weight: 600; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+  .simple-table td { padding: 11px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .simple-table tr:last-child td { border-bottom: none; }
+  .simple-table td.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .simple-table td b { color: var(--accent-dark); }
+  .note { font-size: 13.5px; color: var(--text-soft); background: var(--surface); border-radius: var(--radius-sm); padding: 12px 16px; margin-top: 14px; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .gh-button.alt { background: var(--accent); }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <span class="name">박성주</span>
+    <a class="back" href="../index.html#projects">← 프로젝트 목록</a>
+  </div>
+</nav>
+
+<header class="wrap detail-hero">
+  <h1>수요예측과 재고 시뮬레이션</h1>
+  <p class="tagline">월마트 실제 판매 데이터로 다음 4주 판매를 예측하고, 그 예측대로 매주 주문했다면 재고와 품절이 얼마나 달라졌을지까지 계산한 프로젝트</p>
+  <div class="tags">
+    <span class="tag">수요예측</span>
+    <span class="tag">재고 관리</span>
+    <span class="tag">시계열</span>
+    <span class="tag">LightGBM</span>
+    <span class="tag">백테스트</span>
+  </div>
+</header>
+
+<section class="wrap">
+  <div class="dsec">
+    <div class="num">01 Overview</div>
+    <table class="overview-table">
+      <tr><td>기간</td><td>2026.12</td></tr>
+      <tr><td>인원</td><td>개인</td></tr>
+      <tr><td>대상</td><td>월마트 캘리포니아 4개 매장, 상품 3,049개 × 매장 4곳 = 12,196개의 다음 28일 판매량</td></tr>
+      <tr><td>데이터</td><td>M5 Forecasting 대회 데이터 (2011~2016 하루 판매량, 주별 가격, 공휴일·행사, 식료품 지원금 지급일), 대회 1~3위 팀의 실제 제출 예측</td></tr>
+      <tr><td>주요 기술</td><td>Python, pandas, statsforecast(ETS·Croston·TSB), LightGBM, SHAP, numba, Plotly, pytest, GitHub Actions</td></tr>
+      <tr><td>링크</td><td><a href="https://github.com/sung-ju-park/demand-forecast-inventory" target="_blank" rel="noopener" style="color:var(--accent);">GitHub</a> · <a href="https://sung-ju-park.github.io/demand-forecast-inventory/" target="_blank" rel="noopener" style="color:var(--accent);">대시보드</a></td></tr>
+    </table>
+  </div>
+
+  <div class="dsec">
+    <div class="num">02 Problem</div>
+    <h2>"오차를 줄였다"가 아니라 "재고가 얼마나 줄었나"</h2>
+    <p>마트는 매주 물건을 주문합니다. 많이 시키면 재고에 돈이 묶이고, 적게 시키면 손님이 왔을 때 물건이 없어 못 팝니다. 그래서 얼마나 팔릴지를 미리 예측합니다.</p>
+    <p style="margin-top:10px;">수요예측 프로젝트는 보통 "예측 오차를 몇 % 줄였다"에서 끝납니다. 하지만 주문하는 사람이 궁금한 건 <b>그래서 재고와 품절이 얼마나 줄었는가</b>입니다. 이 질문에 답하려고, 예측을 만든 뒤 그 예측으로 4주 동안 가상 매장을 운영해 봤습니다.</p>
+  </div>
+
+  <div class="dsec">
+    <div class="num">03 What I did</div>
+    <div class="contribution">
+      <h4>1. "판매량 0"이 정말 안 팔린 건지 확인</h4>
+      <ul>
+        <li>출시 후 판매가 0인 날이 56.5%. 평소 하루 100개 팔리던 상품이 며칠 0개라면 수요가 없던 게 아니라 <b>매대에 물건이 없었던 것</b>일 수 있음</li>
+        <li>평소 판매량으로 볼 때 "이만큼 오래 0개일 확률"이 0.1% 미만이면 품절로 의심. 판매 0인 날의 27%가 품절·진열 제외로 의심됨 (그 기간에도 가격표는 100% 있었음)</li>
+        <li>상품을 판매 간격과 변동성으로 4종류로 나눔 → 10개 중 7개가 "가끔 팔리는" 상품이라 흔한 오차율(MAPE)은 쓸 수 없음</li>
+      </ul>
+      <h4 style="margin-top:16px;">2. 채점 방법부터 검증</h4>
+      <ul>
+        <li>대회 공식 채점(WRMSSE)을 직접 만들고, 대회 1위 팀 예측을 넣어 공식 발표 점수와 <b>소수점 6자리까지 일치</b> 확인</li>
+        <li>과거 3개 구간에서 시험. 첫 구간은 설정 고르기에만 쓰고 성적은 나머지 두 구간으로 계산 (정답 보고 설정 바꾸지 않기)</li>
+        <li>예측 시작일 이후 판매량은 지운 상태에서만 입력값을 만들고, 테스트 코드로 미래 정보가 섞이지 않는지 확인</li>
+      </ul>
+      <h4 style="margin-top:16px;">3. 쉬운 방법부터 머신러닝까지 차례로 비교</h4>
+      <ul>
+        <li>지난주 같은 요일 → 최근 4주 같은 요일 평균(엑셀로도 하는 현업 방식) → 통계 모델(ETS, Croston, TSB) → LightGBM 순서로 쌓으며 각 단계가 정말 나아졌는지 측정</li>
+        <li>가끔 팔리는 상품용 모델은 예측이 평평해 매장 합계에서 요일 패턴이 사라짐 → 같은 매장·부서의 요일 패턴을 빌려 입혀 오차 0.996 → 0.630</li>
+      </ul>
+      <h4 style="margin-top:16px;">4. 예측대로 주문했다면? (재고 시뮬레이션)</h4>
+      <ul>
+        <li>주 1회 주문, 2일 뒤 도착, 물건 없으면 판매 놓침. 예측 방법만 바꾸고 규칙은 똑같이</li>
+        <li>예비 재고는 "이 상품 예측이 지난번에 얼마나 틀렸나"로 정함 (시뮬레이션 기간의 정답은 주문 계산에 쓰지 않음)</li>
+        <li>보관 비용·놓친 이익 가정을 9가지로 바꿔 가며 결과가 뒤집히는지 확인</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="dsec">
+    <div class="num">04 Technical Challenge</div>
+    <h2>오차 점수가 더 나쁜 모델이 재고에서는 이겼다</h2>
+    <p>품절로 의심되는 날을 빼고 학습한 LightGBM은 오차 점수가 0.569 → 0.582로 <b>더 나빴습니다.</b> 그런데 재고 시뮬레이션에서는 비용이 1~2% 더 낮았고, 비용 가정 9가지 × 2구간 = <b>18번 모두 1위</b>였습니다.</p>
+    <div class="flow">
+      <div class="node">품절인 날을 빼고 배움</div><span class="arrow">→</span>
+      <div class="node">"물건이 있었으면 팔렸을 양"(진짜 수요)을 배움</div><span class="arrow">→</span>
+      <div class="node warn">채점은 판매량으로 함. 또 품절 나면 "많이 예측했다"로 감점</div><span class="arrow">→</span>
+      <div class="node good">실제 주문에서는 품절을 덜 냄</div>
+    </div>
+    <p style="margin-top:12px;">반대로 오래 비어 있던 날(진열 제외로 보이는 기간)까지 다 빼면, 팔리지 않을 상품까지 계속 팔린다고 배워서 오차가 0.713으로 크게 나빠졌습니다. 품절은 <b>며칠짜리와 오래 비어 있는 것</b>을 나눠서 다뤄야 한다는 걸 확인했습니다. 이 버전은 처음 계획에 없었고, 실패 원인을 확인하려고 나중에 추가했다는 점도 그대로 적었습니다.</p>
+    <div class="detail-img"><img src="../assets/dfi-stockout.png" alt="하루 평균 99개 팔리던 상품이 며칠씩 0개가 된 품절 의심 구간"></div>
+  </div>
+
+  <div class="dsec">
+    <div class="num">05 Result</div>
+    <h2>같은 판매율에 필요한 재고 10.5~20.5% 감소</h2>
+    <p>손님 수요의 95%를 바로 팔기 위해 필요한 평균 재고(12,196개 상품 합계, 평가 두 구간 평균)입니다.</p>
+    <table class="simple-table">
+      <tr><th>예측 방법</th><th style="text-align:right;">오차 점수</th><th style="text-align:right;">필요한 재고</th><th style="text-align:right;">현업 방식 대비</th></tr>
+      <tr><td>지난주 같은 요일</td><td class="n">0.738</td><td class="n">$885,613</td><td class="n">+38.5%</td></tr>
+      <tr><td>최근 4주 같은 요일 평균 (현업 방식)</td><td class="n">0.645</td><td class="n">$639,418</td><td class="n">기준</td></tr>
+      <tr><td>ETS (통계 모델)</td><td class="n">0.612</td><td class="n">$592,657</td><td class="n">−7.3%</td></tr>
+      <tr><td><b>LightGBM</b></td><td class="n"><b>0.569</b></td><td class="n"><b>$508,569</b></td><td class="n"><b>−20.5%</b></td></tr>
+      <tr><td>LightGBM (며칠짜리 품절은 빼고 학습)</td><td class="n">0.582</td><td class="n">$499,928</td><td class="n">−21.8%</td></tr>
+    </table>
+    <div class="note">평가 기간에 품절이 의심된 상품을 빼고 다시 계산하면 재고 절감은 <b>10.5%</b>로 줄어듭니다. 실제 매장에서 품절로 판매가 멈춘 기간에도 가상 매장에는 재고가 남는데, 판매가 멈춘 걸 빨리 알아채는 LightGBM이 그만큼 유리해지기 때문입니다. 그래서 현실적인 절감 폭은 10.5~20.5%로 봤습니다.</div>
+    <div class="detail-img"><img src="../assets/dfi-inventory-frontier.png" alt="예측 방법별로 판매율과 필요한 재고 금액을 비교한 그래프"></div>
+    <p style="margin-top:16px;">대회 주최 측이 공개한 1~3위 팀의 실제 제출 예측을 같은 범위·같은 채점으로 비교하면, 1위 0.529, LightGBM 0.560으로 <b>1위보다 오차가 5.8% 큽니다.</b> 상품 하나하나 단위에서는 거의 같았고(0.893 vs 0.884), 매장 전체 합계를 맞히는 데서 차이가 났습니다.</p>
+    <p style="margin-top:12px;">판매를 움직이는 요인도 봤습니다. 크리스마스는 매장이 닫아 판매 −100%, 노동절은 식품 +33%, 식료품 지원금 지급일은 식품 +10.2%였습니다. 가격 인하는 아주 드물었고 인하한 주에 판매가 오히려 줄어든 경우가 많아, "할인하면 얼마나 더 팔리나"는 이 데이터로 추정하지 않았습니다.</p>
+  </div>
+
+  <div class="dsec">
+    <div class="num">06 Limits</div>
+    <p>판매량을 수요로 썼기 때문에, 품절 난 날의 진짜 수요는 알 수 없고 놓친 판매는 실제보다 작게 잡혔을 수 있습니다. 품절 탐지는 판매가 정확히 0인 기간만 잡고, 판매가 비정상적으로 적었던 기간은 놓칩니다. 재고 시뮬레이션은 28일짜리 두 구간이며, 2일 배송·주 1회 주문·비용(보관 25%, 놓친 이익 30%)은 가정한 값이고 최소 주문 수량·박스 단위·유통기한은 넣지 않았습니다. 데이터에 할인·전단 정보가 없어 판촉 효과는 분석하지 못했습니다. 코드는 Claude와 함께 작성했고, 무엇으로 평가할지 정하고 결과를 공식 점수와 대조하며 말이 안 되는 결과의 원인을 찾는 일은 직접 했습니다.</p>
+  </div>
+
+  <div class="dsec">
+    <div class="num">07 Architecture</div>
+    <div class="arch-flow">
+      <div class="node">M5 데이터 (판매량 · 가격 · 달력) + 대회 상위 팀 제출 예측</div>
+      <div class="down">↓</div>
+      <div class="node">데이터 진단 (출시 전 기간 · 품절 의심 구간 · 상품 4종류 분류)</div>
+      <div class="down">↓</div>
+      <div class="branch">
+        <div class="node">현업 방식 · 통계 모델 (요일 패턴 입히기 · 종류별 선택)</div>
+        <div class="node">LightGBM (1~7일 / 8~14일 / 15~28일 따로 학습)</div>
+      </div>
+      <div class="down">↓</div>
+      <div class="node good">백테스트 채점 (공식 WRMSSE, 대회 점수로 검증)</div>
+      <div class="down">↓</div>
+      <div class="branch" style="margin-top:8px;">
+        <div class="node good">재고 시뮬레이션 (주 1회 주문 · 비용 민감도)</div>
+        <div class="node">판매 요인 분석 · 대시보드</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dsec">
+    <div class="num">08 GitHub</div>
+    <div class="btn-row">
+      <a class="gh-button" href="https://github.com/sung-ju-park/demand-forecast-inventory" target="_blank" rel="noopener">View on GitHub</a>
+      <a class="gh-button alt" href="https://sung-ju-park.github.io/demand-forecast-inventory/" target="_blank" rel="noopener">대시보드 열기</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 박성주</footer>
+
+</body>
+</html>
